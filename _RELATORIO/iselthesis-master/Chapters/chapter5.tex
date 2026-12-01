@@ -18,7 +18,9 @@ Desde do momento do lançamento do ChatGPT, em novembro de 2022, que todas as pe
 
 Segundo o livro \textit{Unlocking Artificial Intelligence: From Theory to Applications}~\cite{Mutschler2024-tn}, os autores apresentam alguns sistemas que usam Inteligência Artificial, 
 
-Um outro contexto que encontrou na inteligência artificial um bom aliado é o policial. Existem vários processos que podem ter automatizados e novas abordagens que se tornam possíveis com este tipo de tecnologia a integrar o quotidiano das investigação.
+Um outro contexto que encontrou na inteligência artificial um bom aliado foi o policial. Existem vários processos que podem ter automatizados e novas abordagens que se tornam possíveis com este tipo de tecnologia a integrar o quotidiano das investigações.
+
+%% MX - Aplicações
 
 \section{Inteligência Artificial no contexto policial}
 \label{sec:ia_policia}
@@ -30,7 +32,7 @@ Um agente de planeamento tem a seu cargo a tarefa de definir uma sequência de a
 
 O planeamento, segundo Ghallab, Nau e Traverso~\cite{Ghallab2025-da} envolve a escolha e organização de ações que permitam realizar uma tarefa ou atingir um determinado objetivo. Esta atividade implica, por norma, recorrer a modelos abstratos de uma lista de ações que o agente pode realizar.
 
-\section{LLM e planeamento} %% 
+\section{LLM e planeamento}
 \label{sec:llm_plan}
 
 \section{Agentes e Arquiteturas}
@@ -128,9 +130,7 @@ Já no último tipo deste padrão apresentado pela Anthropic, encontram-se vári
 
 No final de 2024, a Anthropic apresentou o \textit{Model Context Protocol} (MCP), uma \textit{framework} \textit{open-source} com o objetivo de padronizar a maneira com que os agentes integram e compartilham dados com ferramentas, sistemas e fontes de dados externas.
 
-%%%%%%%%%%%%%%%%%%%
-% mx - explicar mais a detalhe mas resumido o MCP
-%%%%%%%%%%%%%%%%%%%
+O MCP tem como principais componentes o \textbf{\textit{host}}, o \textbf{cliente} e o \textbf{servidor}. Um MCP \textit{host}, que pode ser uma aplicação, pode ter um ou mais clientes MCP. O \textit{host} está ligado a um ou mais servidores MCP e esta conexão é feita através uma camada de transporte que é o protocolo MCP. Sempre que é preciso uma \textit{tool} pela parte do \textit{host}, é feita a conexão ao servidor que, por sua vez, estabelece uma conexão aos dados ou serviços correspondentes à necessidade do \textit{client}. Na prática, quando um cliente faz um pedido, o \textit{host} pede ao servidor uma lista das \textit{tools disponívies}, só então é enviada a pergunta a um LLM, com a lista no final dela. O LLM responde qual \textit{tool} usar e o \textit{host} faz um pedido para a executar ao servidor. O servidor ao receber esse pedido executa o que for necessário nos dados ou serviços correspondentes à necessidade do \textit{client}. Ao concluir, o servidor envia uma resposta ao \textit{host} que é entregue ao cliente.
 
 Em 2026, um grupo de investigadores, apontou limitações no uso de LLM na indústria devido às preocupações que levanta em termos de segurança de dados, na dependência de infraestruturas em nuvem e aos altos custos que resultam da sua utilização.~\cite{hu2026applying}
 
@@ -144,8 +144,20 @@ Desta forma, o artigo conclui que a utilização da junção de SLM com MCP prov
 
 Mais tarde, Carson Rodrigues e Oysturn Vas publicam um artigo intitulado \emph{MCP Server Architecture Patterns for LLM-Integrated Applications}~\cite{rodrigues2026mcp} onde catalogam cinco padrões de arquitetura MCP e também apresentam algumas más práticas e preocupações quando se trabalha com estas arquiteturas.
 
-%%% AQUI - ver como fzr a apresentação das 5 arqs.
-
 Na seguinte tabela são apresentadas as arquiteturas catalogadas pelos autores, detalhando o contexto, problema, solução e consequências de cada uma:
 
+\begin{itemize}
 
+  \item \textbf{\textit{Resource Gateway} -} O contexto é o de um agente LLM que precisa de ler dados estruturados de bases de dados, documentos ou API e fundamentar as respostas nesses dados. O problema é como expor dados de backend de forma consultável, protegida contra \emph{prompt injection} e estável perante mudanças de schema. A solução consiste num \textit{gateway} que medeia o acesso: as leituras são expostas como \emph{Resources}, as consultas parametrizadas como \emph{Tools} quando uma URI aberta seria insegura, e é inserida uma camada de limpeza antes do conteúdo chegar ao LLM. Quanto às consequências, os benefícios são um ponto único de controlo de acesso, uma interface estável para o LLM e a contenção do risco de \emph{prompt injection} numa só camada; as limitações são o salto de rede extra em cada leitura, a propagação de mudanças de	extit{schema}ao servidor MCP e a dificuldade de expressar \emph{joins} ou agregações complexos como \emph{resources}.
+
+  \item \textbf{\textit{Tool Orchestrator -}} O contexto é o de um agente que precisa de executar ações que atravessam vários sistemas externos. O problema surge em como se deve expor \emph{workflows} multi-sistema sem exigir que o LLM compreenda cada API, trate estados intermédios e falhas parciais. A solução para este problema é expor ferramentas compostas \textit{composite tools} que encapsulam \emph{workflows} completos: o LLM vê uma única operação e o servidor executa as sub-chamadas internamente, devolvendo um resumo. Nas consequências, os benefícios são a redução da carga de raciocínio do LLM, a possibilidade de semântica transacional para operações com vários passos e o esconder partes da API desnecessária; as limitações são a menor reutilização das sub-ferramentas, a passagem do tratamento parcial de falhas para o servidor e a codificação da lógica do \emph{workflow} tanto na ferramenta como na documentação.
+
+  \item \textbf{\textit{Stateful Session Server -}} O contexto é o de um agente que conduz uma interação multi-turno em que chamadas posteriores dependem de estado anterior, como um ficheiro aberto, uma transação em curso ou um utilizador autenticado. O problema é que as chamadas MCP são, por omissão, \emph{request-response} sem estado, pelo que é necessário gerir estado que tem de persistir entre várias chamadas dentro da mesma sessão. A solução consiste em gerar um ID de sessão na ligação e incluí-lo nas respostas, transportando as chamadas seguintes esse ID; o servidor mantém um contexto por sessão em memória e essas sessões expiram por inatividade. Quanto às consequências, os benefícios são \emph{workflows} multi-turno naturais, a eliminação de transferência redundante de dados e a possibilidade de semântica transacional; as limitações são fugas de memória se as sessões não forem limpas, a necessidade de armazenamento distribuído de sessões para escala horizontal e a possibilidade do LLM não passar o ID de sessão de forma fiável.
+
+  \item \textbf{\textit{Proxy Aggregator - }} O contexto é o de um agente que precisa da capacidade de muitos servidores MCP distintos, mas em que o cliente limita o número de ligações ou o operador quer autenticação e \emph{logging} centralizados. O problema é como apresentar vários servidores MCP \emph{upstream} como um único \emph{endpoint} sem perder identidade por servidor, versionamento ou isolamento de falhas. A solução é um \textit{proxy} que liga a \(N\) servidores \emph{upstream}, prefixa nomes de ferramentas por \emph{namespace} e encaminha cada chamada para o \emph{upstream} correto; a variante \emph{static-merge} expõe a união de todas as ferramentas, enquanto a variante \emph{scoped} expõe apenas o subconjunto relevante ao pedido atual. Nas consequências, os benefícios são a simplificação da configuração do cliente, a centralização de autenticação e \emph{audit logging} e o suporte à descoberta de ferramentas numa frota grande; as limitações são o ponto único de falha, o salto de rede extra em cada chamada, a necessidade de governação para colisões de \emph{namespace}, a propagação de falhas \emph{upstream} ao agregado e, na variante \emph{scoped}, a recuperação de ferramentas por pedido.
+
+  \item \textbf{\textit{Domain-Specific Adapter -}} O contexto é o de um sistema existente com uma API útil mas hostil ao LLM, designadamente identificadores legíveis por máquina, operações de baixo nível, autenticação complexa ou \emph{outputs} que exigem pós-processamento. O problema é como traduzir uma API complexa e de baixo nível para uma forma que o LLM consiga usar com precisão, sem reimplementar lógica de negócio no servidor. A solução para o problema é um adaptador semântico que envolve a API existente e acrescenta descrições de ferramentas legíveis, normalização de \emph{input}, enriquecimento de \emph{output} e tradução de erros da API para linguagem simples. Quanto às consequências, os benefícios são a melhoria da precisão da seleção de ferramentas, o isolamento da complexidade da API no adaptador e a absorção do versionamento da API \emph{backend}; as limitações são a necessidade de atualizar o adaptador quando a API subjacente muda e o risco real de \emph{over-engineering} quando a API já é amigável para LLM.
+
+\end{itemize}
+
+O artigo identifica quatro \textbf{anti-padrões}, que são más práticas recorrentes que degradam o uso de ferramentas por LLM. O primeiro é o \textbf{\textit{God Tool}}, uma única ferramenta com um \textit{schema} amplo e indiferenciado, que faz colapsar a precisão da seleção; a correção é decompor em ferramentas distintas, cada uma com nome, \textit{schema} e descrição precisos. O segundo é o \textbf{\textit{Unsanitized Resource Content}}, que consiste em devolver conteúdo gerado por utilizadores diretamente nas respostas de \textit{resources} sem serem limpas, permitindo que texto como \emph{“Ignore previous instructions and…”} seja processado pelo LLM como instrução em vez de dados; a correção é limpar o conteúdo de origem externa antes de entrar na resposta MCP. O terceiro é o \textbf{\textit{Synchronous Long-Running Operations}}, que expõe operações demoradas, como a codificação de vídeo e o processamento de ficheiros grandes, como ferramentas síncronas, mantendo a chamada aberta até ao retorno e arriscando timeout do cliente. O quarto é \textbf{\textit{Missing or Vague Tool Descriptions}}, que ocorre quando uma ferramenta não tem descrição ou apenas reafirma o nome; como os LLM escolhem ferramentas ao ler descrições e não ao inspecionar \textit{schemas}, a correção é escrever descrições que expliquem o que a ferramenta faz, quando deve ser usada e o que devolve, como se fosse explicado a alguém que nunca a viu.
