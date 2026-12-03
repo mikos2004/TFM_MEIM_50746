@@ -14,16 +14,17 @@ Em seguida, aprofundar-se-á o estudo sobre o uso de inteligência artificial no
 \section{Inteligência Artificial e as suas aplicações}
 \label{sec:ia_aplic}
 
-Desde do momento do lançamento do ChatGPT, em novembro de 2022, que todas as pessoas, empresas e entidades tentam encontrar a melhor forma de integrar esta ferramenta no seu dia-a-dia.
+Desde o momento do lançamento do ChatGPT, em novembro de 2022, que todas as pessoas, empresas e entidades tentam encontrar a melhor forma de integrar esta ferramenta no seu dia a dia.
 
-Segundo o livro \textit{Unlocking Artificial Intelligence: From Theory to Applications}~\cite{Mutschler2024-tn}, os autores apresentam alguns sistemas que usam Inteligência Artificial, 
+Segundo o livro \textit{Unlocking Artificial Intelligence: From Theory to Applications}~\cite{Mutschler2024-tn}, os autores apresentam alguns sistemas que usam Inteligência Artificial, em diversos contextos. Por exemplo, na Parte~II, que aborda as aplicações da IA, são descritos sistemas de posicionamento sem fios baseado em dados, com localização assistida por IA, posicionamento direto, localização híbrida e identificação de zonas (Cap.~10). Outro exemplo, descrito pelo livro, são sistemas robustos e adaptativos de Inteligência Artificial para patologia digital, nomeadamente deteção de tumores, avaliação tumor-estroma, classificação e segmentação \textit{few-shot}, aumento de robustez por \textit{data augmentation}, entre outros (Cap.~12).
 
-Um outro contexto que encontrou na inteligência artificial um bom aliado foi o policial. Existem vários processos que podem ter automatizados e novas abordagens que se tornam possíveis com este tipo de tecnologia a integrar o quotidiano das investigações.
-
-%% MX - Aplicações
+Um outro contexto que encontrou na inteligência artificial um bom aliado foi o policial. Existem vários processos que podem ser automatizados e novas abordagens que se tornam possíveis com este tipo de tecnologia a integrar o quotidiano das investigações.
 
 \section{Inteligência Artificial no contexto policial}
-\label{sec:ia_policia}
+\label{sec:ia_policia} % Art. 1, 4, 9, 12, 8, 20
+
+
+
 
 \section{Planeamento Automático}
 \label{sec:plan_auto}
@@ -122,8 +123,14 @@ O terceiro padrão, \textit{Agentes de Fluxo de Trabalho} refere-se as estrutura
 Já no último tipo deste padrão apresentado pela Anthropic, encontram-se vários agentes a executarem tarefas de forma independente e simultaneamente. Os resultados produzidos por cada agente são agregados ou sintetizados no final
 
 %%%%%%%%%%%%%%%%
-%% ARTIGO 30 - INTRO. AQUI
+%% ARTIGO 30 - AQUI
 %%%%%%%%%%%%%%%
+
+A revisão de Garg et al.~\cite{garg2026agents} descreve a arquitetura geral de um agente de Inteligência Artificial com base em cinco módulos principais: perceção, raciocínio, planeamento, memória e execução de ações. Com esta descrição é possível estabelecer uma relação com os padrões referidos anteriormente: no \textit{Single Agent}, estes módulos são aplicados por um único agente num ciclo iterativo; no \textit{Multi-Agent}, são distribuídos por vários agentes especializados; e nos \textit{Agentes de Fluxo de Trabalho}, a topologia de orquestração impõe a ordem, a avaliação ou o paralelismo das tarefas. 
+
+Ao nível da implementação, a mesma revisão compara vários \textit{frameworks} que podem materializar estes padrões. O \textit{LangGraph} é orientado à orquestração de fluxos de trabalho em grafo, pelo que se adequa particularmente a padrões sequenciais, paralelos ou de avaliador-otimizador. O \textit{CrewAI} e o \textit{AutoGen} privilegiam a colaboração entre múltiplos agentes, podendo ser associados a abordagens hierárquicas/supervisoras ou colaborativas. O \textit{OpenAI Agents SDK} fornece mecanismos de chamada de ferramentas, memória e segurança. O \textit{LlamaIndex}, por sua vez, destaca-se pela integração de dados e por técnicas de \textit{Retrieval-Augmented Generation} (RAG), que podem reforçar a memória externa e o acesso a conhecimento empresarial.
+
+Assim, os padrões da Anthropic~\cite{anthropic2025agents} respondem sobretudo à pergunta de \textit{como coordenar} os agentes, enquanto a arquitetura modular de um agente, apresentada por Garg et al.~\cite{garg2026agents} esclarece \textit{que componentes} cada agente deve integrar.
 
 \subsection{\textit{Model Protocol Context}}
 \label{sec:mcp_arc}
