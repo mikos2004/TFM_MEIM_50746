@@ -64,14 +64,14 @@ Sutton e Barto identificam quatro elementos centrais na aprendizagem por reforç
 Os métodos de aprendizagem por reforço dividem-se em tabulares (para espaços pequenos, incluindo programação dinâmica, Monte Carlo e diferenças temporais como Sarsa e Q-learning) e em aproximação de funções (para espaços grandes, recorrendo a redes neuronais e gradientes de política). Estes métodos complementam o planeamento automático: algoritmos como o Dyna combinam experiência real com simulação sobre um modelo, enquanto técnicas como \textit{rollout} e MCTS usam planeamento em tempo de decisão para melhorar a escolha de ações.
 
 \section{LLM e planeamento}
-\label{sec:llm_plan} % % Art. 24 (LLM+P), 21 (avaliação), 25/26 (geração de PDDL)
+\label{sec:llm_plan} % % Art. 24 (LLM+P)c, 21 (avaliação), 25/26 (geração de PDDL)
 
-%% AQUI
+O \textbf{LLM+P}~\cite{liu2023llm+} propõe combinar LLM com planeadores clássicos para superar a dificuldade dos LLM em planeamento de longo horizonte. Assumindo um domínio PDDL e um exemplo em contexto, o LLM traduz a descrição em linguagem natural para um problema PDDL; um planeador clássico gera o plano; e o LLM traduz o plano de volta para linguagem natural. Todo este fluxo trabalha sem em \emph{fine-tuning} e apresenta planos ótimos ou viáveis na maioria dos problemas de sete domínios robóticos, enquanto o LLM usado diretamente como planeador falha na maioria dos casos, o que leva à conclusão de que o contexto é crucial. Como limitação, o LLM não reconhece automaticamente quando deve acionar o pipeline LLM+P, tendo de ser o utilizador fazê-lo.
 
 \section{Agentes e Arquiteturas}
 \label{sec:agentes_arq}
 
-Os modelos de base como os LLM, sozinhos não são capazes de resolver sozinhas problemas mais complexos, que envolvem a recolha de informação de diversas fontes, a escolha entre ferramentas e a execução de ações em várias etapas
+Os modelos de base como os LLM, não são capazes de resolver sozinhas problemas mais complexos, que envolvem a recolha de informação de diversas fontes, a escolha entre ferramentas e a execução de ações em várias etapas
 sob restrições, como latência, permissões, segurança e custo, entre fatores.~\cite{xu2026ai}
 
 Para preencher esta lacuna, existem os agentes de inteligência artificial, que são capazes de captar o estado do ambiente, traçar um plano, aceder a ferramentas, atualizar a memória e verificar os resultados.~\cite{xu2026ai}
