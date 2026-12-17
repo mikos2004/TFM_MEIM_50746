@@ -242,7 +242,30 @@ Aqui tens a secção **Relatório** atualizada de acordo com as instruções de 
 <a id="relatorio"></a>
 ##  Relatório
 
-O relatório é desenvolvido em LaTeX com base no template [iselthesis](https://github.com/matpato/iselthesis).
+> O relatório é desenvolvido em LaTeX com base no template [iselthesis](https://github.com/matpato/iselthesis).
+
+### Progreso
+
+![](https://geps.dev/progress/76.5)
+
+| Tópico | Elaboração | Tradução | Revisão | Aprovação |
+|---|---|---|---|---|
+| Introdução | | | | |
+| Motivação | | | | |
+| Problema | | | | |
+| Solução | | | | |
+| Objetivo | | | | |
+| Inteligência Artificial e as suas aplicações | ✅ | | | |
+| Inteligência Artificial no contexto policial | ✅ | | | |
+| Aprendizagem por Reforço | ✅ | | | |
+| LLM e planeamento | ✅ | | | |
+| Conceito de agente e taxonomias | ✅ | | | |
+| Padrões de arquitetura | ✅ | | | |
+| Model Protocol Context | ✅ | | | |
+| Tabela Resumo dos Artigos | | | | |
+| Metodologias | | | | |
+| Avaliação | | | | |
+| Plano de Implementação | | | | |
 
 ### Como Compilar
 
