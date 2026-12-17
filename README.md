@@ -244,7 +244,7 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 
 ### Progreso
 
-![](https://geps.dev/progress/12.5)
+![](https://geps.dev/progress/14.1)
 
 | Tópico | Elaboração | Tradução | Revisão | Aprovação |
 |---|---|---|---|---|
@@ -254,7 +254,7 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 | Solução | | | | |
 | Objetivo | | | | |
 | Inteligência Artificial e as suas aplicações | ✅ | ✅ | | |
-| Inteligência Artificial no contexto policial | ✅ | | | |
+| Inteligência Artificial no contexto policial | ✅ | ✅ | | |
 | Aprendizagem por Reforço | ✅ | | | |
 | LLM e planeamento | ✅ | | | |
 | Conceito de agente e taxonomias | ✅ | | | |
