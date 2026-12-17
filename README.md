@@ -236,8 +236,6 @@ python <servidor>.py
 
 Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 
-Aqui tens a secção **Relatório** atualizada de acordo com as instruções de compilação do template (`LuaLaTeX`, `template.pdf`, modo *draft* em `_memoir.tex` e atalhos do `Makefile`), pronta a inserir no `README.md` (mantendo toda a estrutura existente do repositório):
-
 ---
 <a id="relatorio"></a>
 ##  Relatório
