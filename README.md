@@ -246,7 +246,7 @@ Aqui tens a secção **Relatório** atualizada de acordo com as instruções de 
 
 ### Progreso
 
-![](https://geps.dev/progress/76.5)
+![](https://geps.dev/progress/10.9)
 
 | Tópico | Elaboração | Tradução | Revisão | Aprovação |
 |---|---|---|---|---|
