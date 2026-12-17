@@ -246,7 +246,7 @@ Aqui tens a secção **Relatório** atualizada de acordo com as instruções de 
 
 ### Progreso
 
-![](https://geps.dev/progress/10.9)
+![](https://geps.dev/progress/12.5)
 
 | Tópico | Elaboração | Tradução | Revisão | Aprovação |
 |---|---|---|---|---|
@@ -255,7 +255,7 @@ Aqui tens a secção **Relatório** atualizada de acordo com as instruções de 
 | Problema | | | | |
 | Solução | | | | |
 | Objetivo | | | | |
-| Inteligência Artificial e as suas aplicações | ✅ | | | |
+| Inteligência Artificial e as suas aplicações | ✅ | ✅ | | |
 | Inteligência Artificial no contexto policial | ✅ | | | |
 | Aprendizagem por Reforço | ✅ | | | |
 | LLM e planeamento | ✅ | | | |
