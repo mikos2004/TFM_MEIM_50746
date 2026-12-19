@@ -1,363 +1,390 @@
-% % 
-% %  chapter2.tex
-% %  ISELthesis
-% %  
-% %  Created by Matilde Pós-de-Mina Pato on 2012/10/09.
-% %  Revised in 2026 (version 4.3.2)
-% %
-\chapter{ISELthesis Users Manual}
-\label{cha:users_manual}
+% 
+%  chapter2.tex
+%  ISELthesis
+%  
+%  Created by Matilde Pós-de-Mina Pato on 2012/10/09.
+%
+% \chapter{Trabalho Relacionado e Estado de Arte}
+\chapter{Related Work and State of the Art}
+\label{cha:trab_art}
 
-\newcommand{\edityes}{\textbf{\color{ForestGreen}yes}}
-\newcommand{\editno}{\textbf{\color{red}no}}
+% Nesta secção, serão abordadas algumas  das implementações nas quais inteligência artificial tem estado a ser usada nos últimos anos e algumas sugestões, de outros autores, para o seu uso futuro.
 
-% % ================
-% % = Introduction =
-% % ================
-\section{Introduction} % (fold)
-\label{sec:introduction}
+% Em seguida, aprofundar-se-á o estudo sobre o uso de inteligência artificial no contexto policial, sobre o qual o trabalho incide, e identificar-se-á algumas necessidades, e que a IA pode auxiliar, que ainda não foram atendidas, como é o caso da automatização do planeamento de investigações criminais.
 
-This chapter describes how to use the \LaTeX{} class \texttt{iselthesis}. This class is a major rewrite of templates used in several universities, which were in turn adapted from the FCT-UNL template \cite{novathesis-manual}. We aimed at providing an improved visual layout and, simultaneously, a \emph{very easy to use} template (aka, a \LaTeX{} template for dummies).
+In this section, we will discuss some of the applications in which artificial intelligence has been used in recent years, as well as some suggestions from other authors regarding its future use.
 
-The main design principle is simple: \textbf{you never edit the main file \texttt{template.tex} nor the class files}. Everything you need to change (document type, language, title, author, chapters, \ldots) is set in the small configuration files inside the \texttt{Config} directory.
+Next, we will take a closer look at the use of artificial intelligence in a law enforcement context, which is the focus of this study, and identify some needs that AI can help address but that have not yet been met, such as the automation of criminal investigation planning.
 
-\noindent%
-\fcolorbox{iselorange}{white}{%
-\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
-	\textbf{Text encoding.} All your \texttt{.tex} and \texttt{.bib} files \textbf{must} be saved in \textbf{UTF-8}. This is the default in all modern editors (Overleaf, TeXstudio, TeXmaker, VS Code, TeXShop, \ldots). If accented characters (e.g., ``ç'', ``ã'') appear wrong in the PDF, check the encoding of the file in your editor.
-\end{minipage}%
-}
-% section introduction (end)
+% \section{Inteligência Artificial e as suas aplicações}
+\section{Artificial Intelligence and Its Applications}
+\label{sec:ia_aplic}
 
-% ====================
-% = Folder Structure =
-% ====================
-\section{Folder Structure} % (fold)
-\label{sec:folder_structure}
+% Desde o momento do lançamento do ChatGPT, em novembro de 2022, que todas as pessoas, empresas e entidades tentam encontrar a melhor forma de integrar esta ferramenta no seu dia a dia.
 
-The template is organised into a main directory (\texttt{iselthesis}) with the files and sub-directories listed in \tablename~\ref{tab:folders}. The last column tells you whether you are expected to edit each item.
+% Segundo o livro \textit{Unlocking Artificial Intelligence: From Theory to Applications}~\cite{Mutschler2024-tn}, os autores apresentam alguns sistemas que usam Inteligência Artificial, em diversos contextos. Por exemplo, na Parte~II, que aborda as aplicações da IA, são descritos sistemas de posicionamento sem fios baseado em dados, com localização assistida por IA, posicionamento direto, localização híbrida e identificação de zonas (Cap.~10). Outro exemplo, descrito pelo livro, são sistemas robustos e adaptativos de Inteligência Artificial para patologia digital, nomeadamente deteção de tumores, avaliação tumor-estroma, classificação e segmentação \textit{few-shot}, aumento de robustez por \textit{data augmentation}, entre outros (Cap.~12).
 
-\begin{xltabular}{\linewidth}{ >{\ttfamily}l X c }
-\caption{Folders and files of the template}
-\label{tab:folders} \\
-    \toprule
-\textbf{\sffamily Item} & \textbf{Content} & \textbf{Edit?} \\
-    \midrule
-\endfirsthead
-\caption[]{Folders and files of the template (Cont.)} \\
-    \toprule
-\textbf{\sffamily Item} & \textbf{Content} & \textbf{Edit?} \\
-    \midrule
-\endhead
-    \multicolumn{3}{r}{\footnotesize\textit{Continued on the next page}}
-\endfoot
-    \bottomrule
-\endlastfoot
-% ---------------------------------------------------------
-\multicolumn{3}{l}{\color{iselorange}\bfseries Your content} \\
-Chapters/ & Your text files: chapters, abstracts, acknowledgements, glossaries, Gantt diagram, appendices, annexes, etc. Replace the examples with your own. & \edityes \\
-Chapters/img/ & All the images of your document. & \edityes \\
-Chapters/scripts/ & Code or pseudo-code to be included in the text. & \edityes \\
-Bibliography/ & Your bibliographic references (\texttt{bibliography.bib}). & \edityes \\
-\midrule
-% ---------------------------------------------------------
-\multicolumn{3}{l}{\color{iselorange}\bfseries Configuration} \\
-Config/\_options.tex & Document options: degree, type, language, media, etc. (Section~\ref{sec:document_options}). & \edityes \\
-Config/\_cover.tex & Cover data: authors, title, course, advisers, committee, dates and keywords (Section~\ref{sec:cover_data}). & \edityes \\
-Config/\_files.tex & Which files are included: chapters, abstracts, appendices, etc. & \edityes \\
-Config/\_memoir.tex & Paper size, font size and \texttt{draft}/\texttt{final} mode. & \edityes \\
-Config/\_packages.tex & Your own packages and commands. & \edityes \\
-Config/\_institution.tex & University and school names. & only if not ISEL \\
-\midrule
-% ---------------------------------------------------------
-\multicolumn{3}{l}{\color{iselorange}\bfseries Template (do not edit)} \\
-template.tex & The main file: run LuaLaTeX on this one. & \editno \\
-template.xmpdata & PDF/A metadata. \textbf{Generated automatically} from \texttt{Config/\_cover.tex} at every compilation. & \editno \\
-iselthesis.cls & The class file. & \editno \\
-ISELthesis-files/ & Internal files of the class. \textbf{None of them should be changed}: & \editno \\
-\quad Chap-Styles/ & Chapter heading styles. & \editno \\
-\quad Default/ & Institutional defaults: cover layout, margins, colours, section styles (\texttt{defaults.clo}) and course definitions (\texttt{courses.clo}). & \editno \\
-\quad Font-Styles/ & Font configuration and the Verdana font files. & \editno \\
-\quad Strings/ & Fixed texts of the template in English and Portuguese (cover, abstract, statement, etc.). & \editno \\
-\quad user-sty/ & Auxiliary packages used by the class. & \editno \\
-\quad fix-babel.clo & Corrections to the \texttt{babel} translations. & \editno \\
-\quad lang-conf.clo & Configuration of the supported languages. & \editno \\
-\quad manual-bib.bib & References cited in this manual. & \editno \\
-\quad options.clo & Definition of the document options and their defaults. & \editno \\
-\quad packages.clo & Packages loaded by the class. & \editno \\
-\quad version.sty & Version of the template. & \editno \\
-Logo/ & Institutional logos and cover backgrounds. & \editno \\
-Scripts/ & Utility scripts, e.g., to clean temporary files. & \editno \\
-\end{xltabular}
+% Um outro contexto que encontrou na inteligência artificial um bom aliado foi o policial. Existem vários processos que podem ser automatizados e novas abordagens que se tornam possíveis com este tipo de tecnologia a integrar o quotidiano das investigações.
 
-A few notes:
-\begin{itemize}
-	\item \textbf{Excluding a file.} To leave a file out of the document, remove it from \texttt{Config/\_files.tex}, or rename it (e.g., \texttt{ganttdiagram\_.tex} instead of \texttt{ganttdiagram.tex}).
-	\item \textbf{Integrity declaration.} For the final master's dissertation (\texttt{docdegree=msc}) the integrity declaration (statement page) is filled in automatically, in the main language of the document. You only need to set its date in \texttt{Config/\_cover.tex} (Section~\ref{sec:cover_data}).
-	\item \textbf{References.} An easy way to obtain BibTeX entries is to enable \texttt{Show links to import citation into Bib\-TeX} in the \href{http://scholar.google.pt/scholar_settings?hl=en&as_sdt=0,5}{Google Scholar settings}.
-\end{itemize}
-% section folder_structure (end)
+Since the launch of ChatGPT in November 2022, individuals, companies, and organizations have been trying to find the best way to integrate this tool into their daily lives.
 
-% ====================
-% = Document options =
-% ====================
-\section{Document Options} % (fold)
-\label{sec:document_options}
+According to the book \textit{Unlocking Artificial Intelligence: From Theory to Applications}~\cite{Mutschler2024-tn}, the authors present several systems that use artificial intelligence in various contexts. For example, in Part~II, which addresses AI applications, the book describes data-driven wireless positioning systems, including AI-assisted localization, direct positioning, hybrid localization, and zone identification (Chapter~10). Another example described in the book is robust and adaptive Artificial Intelligence systems for digital pathology, specifically tumor detection, tumor-stroma assessment, few-shot classification and segmentation, and increased robustness through data augmentation, among others (Chapter~12).
 
-The document options are \textbf{not} given in the \texttt{\textbackslash documentclass[\ldots]} line of \texttt{template.tex}. Instead, they are set in the file \texttt{Config/\_options.tex}, using the command \texttt{\textbackslash iselthesissetup}:
+Another field that has found a valuable ally in artificial intelligence is police work. There are several processes that can be automated, and new approaches are made possible by integrating this type of technology into the day-to-day work of investigations.
 
-\begin{Verbatim}[breaklines=true, breakanywhere=true]
-\iselthesissetup{
-  docdegree      = msc,          % msc, mscprep, bsc
-  doctype        = dissertation, % dissertation, project
-  lang           = en,           % en, pt
-  coverlang      = en,           % en, pt
-  printcommittee = true,         % true, false
-  media          = screen,       % screen, paper
-  linkscolor     = darkblue,     % darkblue, black
-}
-\end{Verbatim}
+% \section{Inteligência Artificial no contexto policial}
+\section{Artificial Intelligence in a police context}
+\label{sec:ia_policia} % Art. 1c, 9c, 12c, 8c, 20
 
-Any option omitted from this file keeps its default value. Options are applied in the following order, and the last one wins:
-\begin{enumerate}
-	\item the institutional defaults (in \texttt{ISELthesis-files/options.clo});
-	\item options given in \texttt{\textbackslash documentclass[\ldots]}, if any (kept only for compatibility with older versions of the template);
-	\item the options in \texttt{Config/\_options.tex}.
-\end{enumerate}
+% A integração da Inteligência Artificial no contexto policial ainda é pouco explorado, quando comparamos os trabalhos existentes com as possibilidades que esta tecnologia permite. Muitos dos trabalhos na parte do cibercrime, são focados na deteção de ciberataques, seja pela análise de \textit{logs} ou por outro tipo de verificação. Contudo, existem alguns trabalhos que fogem desta temática e destacam pela integração que podem ter com a investigação policial de uma forma mais direta.
 
-Some options are fixed by the institution, to guarantee that all documents follow the ISEL graphic guidelines, and should not be changed: the font (Verdana), the chapter style (\texttt{isel}), the place of the lists of figures and tables (\texttt{front}) and the bibliography style (numeric, \texttt{biblatex}).
+% Começando pelo sistema apresentado em 2025, por Maoro e Geierhos, no artigo \emph{Contestable AI for criminal intelligence analysis: improving decision-making through semantic modeling and human oversight}~\cite{Maoro2025-qm}, que faz uso de Inteligência Artificial para processar grandes volumes de dados em investigações criminais, mas argumenta que esses sistemas devem ser contestáveis. que permitam que humanos verifiquem e corrijam decisões, para garantir transparência e responsabilidade.
 
-\tablename~\ref{tab:vardescription} lists the available options. For each option, the default value is marked with an asterisk (*).
+% Os autores propõem um \textit{pipeline} de extração de informação baseado em modelagem semântica, que combina três tarefas de modelação de linguagem: \textbf{classificação do tipo de crime}, \textbf{classificação de \textit{tokens}} (reconhecimento de entidades) e \textbf{extração de relações}, com métodos baseados em regras e fontes externas de conhecimento.
 
-\begin{xltabular}{\linewidth}{ >{\bfseries}l X l }
-\caption{Description of the document options}
-\label{tab:vardescription} \\
-    \toprule
-\textbf{Option} & \textbf{Definition and values} & \textbf{Set in} \\
-    \midrule
-\endfirsthead
-\caption[]{Description of the document options (Cont.)} \\
-    \toprule
-\textbf{Option} & \textbf{Definition and values} & \textbf{Set in} \\
-    \midrule
-\endhead
-    \multicolumn{3}{r}{\footnotesize\textit{Continued on the next page}}
-\endfoot
-    \bottomrule
-\endlastfoot
-% table body
-docdegree   & \textbf{Document degree}: master's dissertation -- msc(*), preparation of the master's dissertation -- mscprep, and bachelor's report -- bsc. & \texttt{\_options.tex} \\ \midrule
-doctype & \textbf{Type of document}: dissertation(*) or project. & \texttt{\_options.tex} \\ \midrule
-lang    & \textbf{Main language of the document}: English -- en(*) or Portuguese -- pt. & \texttt{\_options.tex} \\ \midrule
-coverlang   & \textbf{Language of the cover pages}: English -- en or Portuguese -- pt(*). & \texttt{\_options.tex} \\ \midrule
-printcommittee & \textbf{Print the list of committee members} on the second cover: true(*) or false. Set to false in submitted versions, before the committee is appointed. & \texttt{\_options.tex} \\ \midrule
-media  & \textbf{Target of the PDF}: screen(*) or paper (see Section~\ref{sub:printing}). & \texttt{\_options.tex} \\ \midrule
-linkscolor & \textbf{Colour of the hyperlinks in the PDF}: darkblue(*) or black (set to black for printing). & \texttt{\_options.tex} \\ \midrule
-memoir  & \textbf{Options of the base class} \href{https://ctan.org/pkg/memoir}{\texttt{memoir}}: a4paper, 11pt, draft or final. Set with \texttt{\textbackslash ncmemoirsetup\{\ldots\}}. & \texttt{\_memoir.tex} \\ \midrule
-fontstyle & \textbf{Font of the document}: Verdana (fixed by the institution). & fixed \\ \midrule
-chapstyle   & \textbf{Chapter style}: isel (fixed by the institution). & fixed \\ \midrule
-otherlistsat & \textbf{Place of the other lists} (figures, tables, \ldots): front (fixed by the institution). & fixed \\ \midrule
-biblatex  & \textbf{Options of} \href{https://ctan.org/pkg/biblatex}{\texttt{biblatex}}: numeric style, sorted by name/year/title, with back references (fixed by the institution). & fixed \\
-\end{xltabular}
+% Num outro artigo, Silva et al.~\cite{Silva2025-el} propõem a \emph{ExperDF-Onto}, uma ontologia para formalizar os conceitos e termos envolvidos em experiências controladas de Forense Digital. A ontologia foi construída a partir do modelo conceptual ExperDF-CM, com o modelo conceptual em UML, a implementação em OWL, e a avaliação realizada por investigadores e especialistas. O artigo demonstra a necessidade de tornar a experimentação em Forense Digital mais transparente, reproduzível e confiável.
 
-\subsection{Language Related Options} % (fold)
-\label{sub:language_related_options}
+% Num âmbito mais geral, Calder et al.~\cite{calder2026responsible} contribuem com um estudo sistemático sobre os riscos do uso de LLM no policiamento e na progressão de casos em Inglaterra e País de Gales. No artigo, os autores identificam 15 tarefas policiais plausíveis de serem apoiadas por LLM. como a resumir documentos, transcrição de depoimentos e geração de relatórios e, além disso, categorizam 17 riscos em quatro dimensões: \textit{outputs}, \textit{inputs}, avaliação e engenharia de sistemas, ilustrando 42 impactos concretos na progressão processual. Para o contexto policial, esta contribuição é particularmente relevante porque mostra que alucinações, omissões, dados desatualizados, estilos linguísticos inadequados e más interpretações culturais podem alterar decisões de investigação e acusação, reforçar casos fracos ou enfraquecer casos legítimos. 
 
-You must choose the main language of the document (option \texttt{lang}). The available values are:
+% Noutro artigo, Garzo e Palumbo~\cite{Garzo2025-pi} analisam as implicações legais e éticas da utilização de técnicas digitais preditivas no processo penal italiano, tomando como caso de estudo o homicídio no trânsito, e argumentam que, apesar dos ganhos de eficiência, uniformidade e redução de vieses humanos, estes sistemas levantam riscos significativos de viés algorítmico, opacidade decisória, conformismo judicial, erosão da autonomia do juiz e dificuldade de atribuição de responsabilidade. Embora o artigo se centre no contexto judicial e não diretamente policial, a sua contribuição para o contexto policial é relevante porque demonstra que os resultados de IA que alimentam a investigação e a acusação devem ser transparentes, explicáveis, auditáveis e sujeitos a supervisão humana, antecipando os problemas de contestabilidade, responsabilidade e impacto nos direitos fundamentais que surgem quando ferramentas preditivas passam do apoio à investigação policial para a fundamentação de decisões jurídicas.
 
-\begin{enumerate}
-	\item \textbf{en} --- The document is written in English (with an abstract in Portuguese).
-	\item \textbf{pt} --- The document is written in Portuguese (with an abstract in English).
-\end{enumerate}
+% Por fim,  no que respeito ao contexto jurídico português, não foram encontrados trabalhos especificamente orientados para a aplicação de Inteligência Artificial no apoio à investigação policial. Contudo, já existem estudos no domínio jurídico, ainda que sem impacto direto no setor das investigações. Um exemplo é o LegalBench.PT~\cite{canaverde2026legalbench}, o primeiro \textit{benchmark} para contexto do direito português, composto por 4.723 questões cobrindo 31 áreas jurídicas, construído a partir de exames reais e destinado a avaliar o conhecimento e o raciocínio jurídico de LLM. Apesar de representar um avanço relevante para a avaliação de modelos no domínio do direito português, este trabalho centra-se em tarefas de conhecimento jurídico geral e não em tarefas concretas de investigação criminal, como triagem de evidência, análise de inteligência criminal ou apoio à decisão policial, o que reforça a lacuna identificada e a necessidade de recursos e benchmarks específicos para o contexto policial.
 
-The language option affects:
-\begin{itemize}
-	\item \textbf{The order of the abstracts.} First the abstract in the main language and then the one in the other language.
-	\item \textbf{The names of the document parts.} E.g., ``Chapter'' vs.\ ``Capítulo'', ``Contents'' vs.\ ``Índice'', ``Figure'' vs.\ ``Figura'', etc.
-	\item \textbf{The labels in the bibliography.} E.g., ``Technical Report'' vs.\ ``Relatório Técnico'', ``MSc Thesis'' vs.\ ``Tese de Mestrado'', etc.
-	\item \textbf{The PDF metadata} (title and language of the document).
-\end{itemize}
+% Tendo estes trabalhos em atenção, o que este trabalho final propõe é uma \textit{framework} para que, ao receber uma diligência, um modelo LLM seja capaz de traçar um plano de investigação para ser posto em prática.
 
-The option \texttt{coverlang} sets the language of the cover pages independently of the main language. In most cases it should be the same as \texttt{lang}.
+The integration of Artificial Intelligence in the policing context is still underexplored when comparing existing work with the possibilities enabled by this technology. Much of the work on cybercrime focuses on cyberattack detection, whether through log analysis or another type of verification. However, there are some works that depart from this theme and stand out for the more direct integration they can have with criminal investigation.
 
-No matter which language you choose, you will always have the appropriate hyphenation rules for the language in use at each point. If you need to force the hyphenation of a word, write it inside \verb!\hyphenation{}! in \texttt{Config/\_packages.tex}, e.g., \verb!\hyphenation{op-ti-cal net-works}!.
-% subsection language_related_options (end)
+Starting with the system presented in 2025 by Maoro and Geierhos in the paper Contestable AI for criminal intelligence analysis: improving decision-making through semantic modeling and human oversight~\cite{Maoro2025-qm}, which uses Artificial Intelligence to process large amounts of data in criminal investigations, the authors argue that such systems must be contestable—allowing humans to check and correct decisions—to ensure transparency and accountability.
 
-\subsection{Class of Text} % (fold)
-\label{sub:class_of_text}
+The authors propose an information extraction pipeline based on semantic modeling that combines three language modeling tasks: \textbf{crime type classification}, \textbf{token classification} (named entity recognition), and \textbf{relationship extraction}, with rule-based methods and external knowledge sources.
 
-You must choose the class of text for the document (option \texttt{docdegree}). The available values are:
+In another paper, Silva et al.~\cite{Silva2025-el} propose ExperDF-Onto, an ontology to formalize the concepts and terms used in Digital Forensics (DF) controlled experiments. The ontology was built based on the ExperDF-CM conceptual model, with its conceptual model represented in UML, coded in OWL, and evaluated by researchers and experts. The paper demonstrates the need to make experimentation in Digital Forensics more transparent, reproducible, and reliable.
 
-\begin{enumerate}
-	\item \textbf{bsc} --- Bachelor's (BSc) project report. The second cover page includes signature lines for the authors and the advisers. Up to three authors are supported.
-	\item \textbf{mscprep} --- Preparation of the MSc dissertation. This is a preliminary report that ISEL/IPL master's students prepare to conclude the first semester of the two-semester MSc work. The files specified by 
-	\begin{inparaenum}
-		\item \verb!\dedicatoryfile!,
-		\item \verb!\acknowledgementsfile! and
-		\item \verb!\quotefile!
-	\end{inparaenum}
-	are ignored, even if present, for this class of document. There is no second cover page.
-	\item \textbf{msc} --- MSc dissertation. Includes a second cover page with the advisers and the committee, the integrity declaration and the copyright page.
-\end{enumerate}
-% subsection class_of_text (end)
+More broadly, Calder et al.~\cite{calder2026responsible} contribute a systematic study on the risks of using LLMs in policing and case progression in England and Wales. In the paper, the authors identify 15 plausible policing tasks that could be implemented using LLMs—such as document summarisation, statement transcription, and report generation—and categorize 17 risks across four categories: outputs, inputs, evaluation, and systems engineering, illustrating over 40 concrete impacts on case progression. For the policing context, this contribution is particularly relevant because it shows that hallucinations, omissions, outdated data, inappropriate linguistic styles, and cultural language misinterpretations can influence investigative and charging decisions, making weak cases appear stronger or undermining legitimate cases.
 
-% ============
-% = Printing =
-% ============
-\subsection{Printing} % (fold)
-\label{sub:printing}
+In another paper, Garzo and Palumbo~\cite{Garzo2025-pi} analyze the legal and ethical implications of using predictive digital techniques in Italian criminal proceedings, taking road homicides as a case study, and argue that despite gains in efficiency, consistency, and reduced human bias, these systems raise significant risks of algorithmic bias, opacity in decision-making processes, judicial conformism, erosion of judicial autonomy, and difficulty in establishing legal accountability. Although the paper focuses on the judicial context rather than directly on policing, its contribution to the policing context is relevant because it demonstrates that AI outputs feeding into investigation and prosecution must be transparent, explainable, auditable, and subject to human oversight, anticipating the issues of contestability, accountability, and impact on fundamental rights that arise when predictive tools move from supporting criminal investigation to informing judicial decisions.
 
-You must choose the target media of your document (option \texttt{media}). The available values are:
+Finally, regarding the Portuguese legal context, no works specifically aimed at applying Artificial Intelligence to support criminal investigation were found. However, studies already exist in the legal domain, albeit without a direct impact on the investigative sector. One example is LegalBench.PT~\cite{canaverde2026legalbench}, the first legal benchmark for the Portuguese legal system, comprising 4,723 questions across 31 legal areas, built from real law exams and designed to assess LLMs' legal knowledge and reasoning abilities. Although it represents a relevant advance for evaluating models in the domain of Portuguese law, this work focuses on general legal knowledge tasks rather than concrete criminal investigation tasks, such as evidence triage, criminal intelligence analysis, or decision support in policing, which reinforces the identified gap and the need for specific resources and benchmarks for the policing context.
 
-\begin{enumerate}
-	\item \textbf{screen}(*) --- For reading on screen: left and right margins are equal, hyperlinks are coloured and there are no blank pages;
-	\item \textbf{paper} --- For printing: left and right margins are different (wider binding margin), hyperlinks are black and chapters start on a right-hand page.
-\end{enumerate}
+Taking these works into account, what this final project proposes is a framework so that, upon receiving an investigative directive, an LLM model is able to outline an investigation plan to be put into practice.
 
-Article 50 of Decree-Law No.~115/2013 requires the deposit of a digital copy of doctoral theses and master's dissertations in a repository that is part of RCAAP\footnote{Repositórios Científicos de Acesso Aberto de Portugal}, \url{https://www.rcaap.pt}. This deposit aims to preserve scientific work and to provide Open Access to scientific production that is not subject to restrictions or embargo. For this reason, the template always produces a \textbf{PDF/A} file, the archival format required by repositories.
-% subsection printing (end)
+%\section{Planeamento Automático}
+\section{Automated planning}
+\label{sec:plan_auto}
 
-% ===================
-% = Draft and final =
-% ===================
-\subsection{Draft and Final Versions} % (fold)
-\label{ssec:draft_final}
+% No paradigma dos agentes inteligentes, um agente tem a seu cargo a tarefa de decidir o que fazer e, subsequentemente, executar essas ações~\cite{Russell1998-hm}. O planeamento automático surge, neste contexto, como o processo de decidir o que fazer quando é necessário pensar vários passos à frente (\textit{``thinking ahead''}), ou seja, como uma forma de resolução de problemas em que se constrói um \emph{plano} para atingir um objetivo~\cite{Russell1998-hm}.
 
-The options of the base class \texttt{memoir} are set in \texttt{Config/\_memoir.tex}:
+% Segundo Ghallab, Nau e Traverso~\cite{Ghallab2025-da}, o planeamento envolve a escolha e organização de ações que permitam realizar uma tarefa ou atingir um determinado objetivo. Esta atividade implica, por norma, recorrer a modelos abstratos de uma lista de ações que o agente pode realizar. 
 
-\begin{Verbatim}[breaklines=true, breakanywhere=true]
-\ncmemoirsetup{a4paper,11pt,draft}   % draft | final
-\end{Verbatim}
+% Neste contexto, o termo planeamento automático designa o processo pelo qual um planeador, o algoritmo ou componente de deliberação, recebe uma descrição do domínio e do problema e produz um plano que, se executado a partir do estado inicial, permite atingir o objetivo.
 
-While writing, use \texttt{draft}. Compilation is faster and helps you find layout problems:
-\begin{itemize}
-	\item the first page of the PDF is a \textbf{checklist} of everything you must verify before submitting;
-	\item the first cover is shown (with its background), but the second cover is omitted;
-	\item images in the text are replaced by boxes with the file name;
-	\item lines that are too long (overfull) are marked with black bars;
-	\item the cover shows ``DRAFT'' and the current date.
-\end{itemize}
+% Formalmente, um problema de planeamento costuma ser descrito através de um \emph{modelo de ações} e de uma \emph{instância} do problema. O modelo de ações define o \emph{estado} do mundo, a \emph{lista de ações} disponíveis e o efeito de cada ação. Cada ação é tipicamente caracterizada por \emph{pré-condições}, para que a ação possa ser executada, e por \emph{efeitos} que provocam no estado. A instância do problema especifica o \emph{estado inicial}, o \emph{objetivo} e, quando aplicável, uma \emph{métrica de custo} que permite distinguir planos válidos de planos ótimos. Um \emph{plano} é a solução produzida pelo planeador: no caso clássico, uma sequência de ações; em planeamento com ações parcialmente ordenadas, um conjunto de ações com restrições de ordem; em planeamento hierárquico, uma decomposição de tarefas abstratas em ações mais concretas; em modelos não determinísticos ou probabilísticos, uma \emph{política} ou plano condicional que indica que ação tomar em cada estado ou observação relevante~\cite{Ghallab2025-da, Russell1998-hm}. Russell e Norvig~\cite{Russell1998-hm} destacam ainda a importância de estender o planeamento clássico para lidar com o mundo real, incluindo o \emph{planeamento condicional} (para lidar com incerteza), o \emph{planeamento hierárquico} (para decompor tarefas complexas) e o \emph{planeamento multi-agente} (quando múltiplos agentes interagem).
 
-Replace \texttt{draft} with \texttt{final} for the version you submit. The checklist disappears and the document is complete.
-% subsection draft_final (end)
+% O funcionamento de um planeador pode resumir-se em três fases principais. Primeiro, o planeador interpreta o modelo do domínio e a instância do problema, construindo uma representação do espaço de estados ou do espaço de planos. Segundo, procura uma sequência, política ou refinamento que satisfaça o objetivo, recorrendo a técnicas como pesquisa para a frente no espaço de estados, pesquisa para trás, pesquisa no espaço de planos e pesquisa em grafos, mas também pode recorrer a programação dinâmica ou planeamento simbólico, dependendo do tipo de modelo. Terceiro, devolve o plano ou política encontrados, juntamente com informação sobre a sua validade e, quando relevante, o seu custo. 
 
-% ============
-% = Examples =
-% ============
-\subsection{Examples} % (fold)
-\label{ssec:examples}
+% A complexidade computacional do planeamento varia com o formalismo: o planeamento clássico determinístico é, em geral, computacionalmente difícil, o que leva à utilização de heurísticas, a métodos de decomposição hierárquica e a técnicas de aprendizagem.
 
-Let's have a look at a few examples of \texttt{Config/\_options.tex}:
+In the intelligent agents paradigm, an agent has the task of deciding what to do and, subsequently, executing those actions~\cite{Russell1998-hm}. Automated planning emerges, in this context, as the process of deciding what to do when it is necessary to think several steps ahead (\textit{``thinking ahead''}), that is, as a form of problem solving in which a \emph{plan} is constructed to achieve a goal~\cite{Russell1998-hm}.
+
+According to Ghallab, Nau, and Traverso~\cite{Ghallab2025-da}, planning involves choosing and organizing actions that make it possible to carry out a task or achieve a given goal. This activity normally requires using abstract models of a list of actions that the agent can perform.
+
+In this context, the term automated planning denotes the process by which a planner—the algorithm or deliberation component—receives a description of the domain and the problem and produces a plan that, if executed from the initial state, makes it possible to achieve the goal.
+
+Formally, a planning problem is usually described through an action model and a problem instance. The action model defines the state of the world, the list of available actions, and the effect of each action. Each action is typically characterized by preconditions, for the action to be executable, and by effects that it causes in the state. The problem instance specifies the initial state, the goal, and, when applicable, a cost metric that makes it possible to distinguish valid plans from optimal plans. A plan is the solution produced by the planner: in the classical case, a sequence of actions; in planning with partially ordered actions, a set of actions with ordering constraints; in hierarchical planning, a decomposition of abstract tasks into more concrete actions; in nondeterministic or probabilistic models, a policy or conditional plan that indicates which action to take in each relevant state or observation~\cite{Ghallab2025-da, Russell1998-hm}. Russell and Norvig~\cite{Russell1998-hm} also stress the importance of extending classical planning to deal with the real world, including conditional planning (to deal with uncertainty), hierarchical planning (to decompose complex tasks), and multiagent planning (when multiple agents interact).
+
+The operation of a planner can be summarized in three main phases. First, the planner interprets the domain model and the problem instance, constructing a representation of the state space or the plan space. Second, it searches for a sequence, policy, or refinement that satisfies the goal, using techniques such as forward search in the state space, backward search, search in the plan space, and graph search, but it can also use dynamic programming or symbolic planning, depending on the type of model. Third, it returns the plan or policy found, together with information about its validity and, when relevant, its cost.
+
+The computational complexity of planning varies with the formalism: classical deterministic planning is generally computationally hard, which leads to the use of heuristics, hierarchical decomposition methods, and learning techniques.
+
+% \subsection{Aprendizagem por Reforço}
+\subsection{Reinforcement learning}
+\label{subsec:rl}
+
+% A aprendizagem por reforço é uma forma de aprendizagem por tentativa e erro, na qual um agente aprende a tomar decisões através da interação com o seu ambiente~\cite{Sutton2018-bp}. Ao contrário da aprendizagem supervisionada, não são fornecidos exemplos rotulados do comportamento correto; em vez disso, o agente recebe \textit{feedback} avaliativo como forma de recompensas. O objetivo é aprender uma política, uma correspondência entre estados e ações, que maximize o retorno esperado ao longo do tempo.
+
+% Sutton e Barto identificam quatro elementos centrais na aprendizagem por reforço: a \emph{política}, que define o comportamento do agente; o \emph{sinal de recompensa}, que define o que é bom ou mau a curto prazo; a \emph{função de valor}, que estima o retorno esperado a longo prazo; e, opcionalmente, um \emph{modelo} do ambiente, que permite prever transições e recompensas~\cite{Sutton2018-bp}. 
+
+% Os métodos de aprendizagem por reforço dividem-se em tabulares (para espaços pequenos, incluindo programação dinâmica, Monte Carlo e diferenças temporais como Sarsa e Q-learning) e em aproximação de funções (para espaços grandes, recorrendo a redes neuronais e gradientes de política). Estes métodos complementam o planeamento automático: algoritmos como o Dyna combinam experiência real com simulação sobre um modelo, enquanto técnicas como \textit{rollout} e MCTS usam planeamento em tempo de decisão para melhorar a escolha de ações.
+
+Reinforcement learning is a form of trial-and-error learning in which an agent learns to make decisions through interaction with its environment~\cite{Sutton2018-bp}. Unlike supervised learning, no labeled examples of correct behavior are provided; instead, the agent receives evaluative feedback in the form of rewards. The goal is to learn a policy, a mapping from states to actions, that maximizes the expected return over time.
+
+Sutton and Barto identify four central elements in reinforcement learning: the policy, which defines the agent's behavior; the reward signal, which defines what is good or bad in the short term; the value function, which estimates the expected return in the long term; and, optionally, a model of the environment, which makes it possible to predict transitions and rewards~\cite{Sutton2018-bp}.
+
+Reinforcement learning methods are divided into tabular methods (for small spaces, including dynamic programming, Monte Carlo, and temporal-difference methods such as SARSA and Q-learning) and function approximation methods (for large spaces, using neural networks and policy gradients). These methods complement automated planning: algorithms such as Dyna combine real experience with simulation over a model, while techniques such as rollout and MCTS use planning at decision time to improve action selection.
+
+% \section{LLM e planeamento}
+\section{LLM and planning}
+\label{sec:llm_plan} % % Art. 24 (LLM+P)c, 21 (avaliação), 25/26 (geração de PDDL)
+
+% O \textbf{LLM+P}~\cite{liu2023llm+} propõe combinar LLM com planeadores clássicos para superar a dificuldade dos LLM em planeamento de longo horizonte. Assumindo um domínio PDDL e um exemplo em contexto, o LLM traduz a descrição em linguagem natural para um problema PDDL; um planeador clássico gera o plano; e o LLM traduz o plano de volta para linguagem natural. Todo este fluxo trabalha sem em \emph{fine-tuning} e apresenta planos ótimos ou viáveis na maioria dos problemas de sete domínios robóticos, enquanto o LLM usado diretamente como planeador falha na maioria dos casos, o que leva à conclusão de que o contexto é crucial. Como limitação, o LLM não reconhece automaticamente quando deve acionar o pipeline LLM+P, tendo de ser o utilizador fazê-lo.
+
+% Wei et al., no artigo de revisão \textit{PlanGenLLMs}~\cite{wei2025plangenllms} apresentam uma revisão e uma taxonomia sobre o planeamento com LLM: organiza os fundamentos em decomposição de tarefas, LLM+planeador clássico, algoritmos de procura e \textit{fine-tuning}, e propõe seis critérios de avaliação: completude, executabilidade, optimalidade, representação, generalização e eficiência, onde são analisados trabalhos representativos, \textit{datasets}, métodos, métricas para cada um dos critérios. Os autores identificam lacunas como a falta de \textit{benchmarks} padronizados, representação, alucinação e alinhamento humano.
+
+% Complementarmente, têm sido publicados trabalhos que exploram o uso de LLM para gerar diretamente modelos simbólicos de planeamento em PDDL a partir de linguagem natural, utilizando o LLM como um \emph{modelador} e não como um \emph{solver}. Também é feita a  distinção entre geração, edição e \emph{benchmarking} de modelos; embora estes métodos demonstrem uma forte capacidade sintática e consigam produzir estruturas de planeamento plausíveis, sem ferramentas dedicadas de modelação, também apresentam limitações na precisão semântica e inconsistências na lógica do domínio. Estas limitações são parcialmente mitigadas com abordagens híbridas com ferramentas de validação. Contudo, estes modelos não estão integrados com fontes de dados de engenharia nem são rastreáveis a descrições estruturadas do sistema. Isto reforça a necessidade de uma abordagem \textit{model-driven} como a proposta por Nabizada et al.~\cite{nabizada2025bridging}, na qual os construtos de planeamento são embutidos diretamente em artefactos SysML verificados e consistentes com a arquitetura do sistema.
+
+% O perfil SysML proposto por Nabizada et al.~\cite{nabizada2025integrating} concretiza a abordagem \textit{model-driven} através de estereótipos reutilizáveis que mapeiam conceitos centrais do PDDL 3.1 para elementos SysML, tais como \texttt{<<PDDL\_Domain>>} em \textit{Model}/\textit{Package}, \texttt{<<PDDL\_Type>>} em \textit{Class}, \texttt{<<PDDL\_Predicate>>} e \texttt{<<PDDL\_Function>>} em \textit{ObjectFlow}/\textit{ControlFlow}, e \texttt{<<PDDL\_Action>>} em \textit{CallBehaviorAction}, e que são complementados por restrições OCL (Object Constraint Language) que validam, por exemplo, identificadores de domínio e a unicidade de nomes de tipos.
+
+The \textbf{LLM+P}~\cite{liu2023llm+} proposes combining an LLM with classical planners to overcome the difficulty LLMs have with long-horizon planning. Assuming a PDDL domain and an in-context example, the LLM translates the natural language description into a PDDL problem; a classical planner generates the plan; and the LLM translates the plan back into natural language. This entire pipeline works without fine-tuning and produces optimal or feasible plans in most problems across seven robotic domains, whereas the LLM used directly as a planner fails in most cases, which leads to the conclusion that context is crucial. As a limitation, the LLM does not automatically recognize when it should trigger the LLM+P pipeline; the user has to do so.
+
+Wei et al., in the review article PlanGenLLMs~\cite{wei2025plangenllms}, present a review and a taxonomy of LLM planning: it organizes the foundations into task decomposition, LLM+classical planner, search algorithms, and fine-tuning, and proposes six evaluation criteria: completeness, executability, optimality, representation, generalization, and efficiency, in which representative works, datasets, methods, and metrics are analyzed for each criterion. The authors identify gaps such as the lack of standardized benchmarks, representation, hallucination, and human alignment.
+
+Complementarily, works have been published that explore the use of an LLM to directly generate symbolic planning models in PDDL from natural language, using the LLM as a modeler rather than as a solver. A distinction is also made between generation, editing, and benchmarking of models; although these methods demonstrate strong syntactic capability and manage to produce plausible planning structures, without dedicated modeling tools they also present limitations in semantic precision and inconsistencies in domain logic. These limitations are partially mitigated by hybrid approaches with validation tools. However, these models are not integrated with engineering data sources nor are they traceable to structured system descriptions. This reinforces the need for a model-driven approach such as the one proposed by Nabizada et al.~\cite{nabizada2025bridging}, in which planning constructs are embedded directly in verified SysML artifacts that are consistent with the system architecture.
+
+The SysML profile proposed by Nabizada et al.~\cite{nabizada2025integrating} concretizes the model-driven approach through reusable stereotypes that map core PDDL 3.1 concepts to SysML elements, such as \texttt{<<PDDL\_Domain>>} in Model/Package, \texttt{<<PDDL\_Type>>} in Class, \texttt{<<PDDL\_Predicate>>} and \texttt{<<PDDL\_Function>>} in ObjectFlow/ControlFlow, and \texttt{<<PDDL\_Action>>} in CallBehaviorAction, and that are complemented by OCL (Object Constraint Language) constraints that validate, for example, domain identifiers and the uniqueness of type names.
+
+% \section{Agentes e Arquiteturas}
+\section{Agents and Architectures}
+\label{sec:agentes_arq}
+
+% Os modelos de base como os LLM, não são capazes de resolver sozinhas problemas mais complexos, que envolvem a recolha de informação de diversas fontes, a escolha entre ferramentas e a execução de ações em várias etapas
+% sob restrições, como latência, permissões, segurança e custo, entre fatores.~\cite{xu2026ai}
+
+% Para preencher esta lacuna, existem os agentes de inteligência artificial, que são capazes de captar o estado do ambiente, traçar um plano, aceder a ferramentas, atualizar a memória e verificar os resultados.~\cite{xu2026ai}
+
+Foundation models such as LLMs are not capable of solving more complex problems on their own, involving gathering information from multiple sources, choosing among tools, and executing multi-step actions under constraints such as latency, permissions, safety, and cost, among other factors~\cite{xu2026ai}.
+
+To fill this gap, there are AI agents, which are capable of observing the state of the environment, planning, calling tools, updating memory, and verifying outcomes~\cite{xu2026ai}.
+
+% \subsection{Conceito de agente e taxonomias}
+\subsection{Concept of agent and taxonomies}
+
+% Os agentes de inteligência artificial são sistemas que combinam modelos de base com raciocínio, planeamento, memória e utilização de ferramentas.~\cite{xu2026ai}. O desenvolvimento de agentes acelerou bastante depois da OpenAI disponibilizar a API para \textit{function-calling}, no final de 2023.~\cite{ibmEvolutionAgents}
+
+% Deste modo, no começo de 2026, Bin Xu propõe uma definição formal de \textit{agent transformer}, nome a que o autor atribui a uma abstração de um agente genérico, que procura unificar a terminologia dispersa na literatura: um agente é descrito como um tuplo
+% \begin{equation}
+% 	\mathcal{A} = (\pi_{\theta}, \mathcal{M}, \mathcal{T}, \mathcal{V}, \mathcal{E}),
+% 	\label{eq:agent_transformer}
+% \end{equation}
+% em que \(\pi_{\theta}\) representa a  \textit{transformer} (LLM/VLM), \(\mathcal{M}\) a memória, \(\mathcal{T}\) o conjunto de ferramentas, \(\mathcal{V}\) os verificadores/críticos e \(\mathcal{E}\) o ambiente~\cite{xu2026ai}. Esta formalização é acompanhada de um \textit{loop} de execução explícito. 
+
+% Primeiro dá-se a \textbf{fase de observação} com a recolha de informação do ambiente. Depois a seguem-se a fase de \textbf{recuperação de memória relevante}, a de \textbf{proposta de ação} que recorre à política \(\pi_{\theta}\) condicionada pela observação e memória recuperada. Por fim, dá-se a \textbf{fase de validação} com \(\mathcal{V}\), a de \textbf{execução} que executa a ferramenta escolhida pela ação, que acaba no final por atualizar o ambiente e a memória. Este \textit{loop} é apresentado nas seguintes equações?
+
+% \begin{align}
+% 	\mathcal{A} &= (\pi_{\theta}, \mathcal{M}, \mathcal{T}, \mathcal{V}, \mathcal{E}), \tag{1} \\[4pt]
+% 	o_t &\leftarrow \mathrm{Obs}(\mathcal{E}_t), \quad m_t \leftarrow \mathrm{Retrieve}(\mathcal{M}_t, o_t), \tag{2} \\[4pt]
+% 	\tilde{a}_t &\sim \pi_{\theta}(\cdot \mid o_t, m_t), \quad \hat{a}_t \leftarrow \mathrm{Validate}(\mathcal{V}, \tilde{a}_t), \tag{3} \\[4pt]
+% 	\mathcal{E}_{t+1} &\leftarrow \mathrm{Exec}(\mathcal{E}_t, \mathcal{T}, \hat{a}_t), \quad \mathcal{M}_{t+1} \leftarrow \mathrm{Update}(\mathcal{M}_t, o_t, \hat{a}_t, \mathcal{E}_{t+1}). \tag{4}
+% \end{align}
+
+% Neste contexto, o autor coloca o agente como um \textit{budgeted controller} e ciente do risco: ações de baixo risco correm com quase nenhuma intervenção, enquanto ações de alto impacto exigem verificação adicional ou confirmação humana~\cite{xu2026ai}.
+
+% %%%%%%%%%%%%%%%%
+% %% TAXONOMIA
+% %%%%%%%%%%%%%%%
+
+% No mesmo artigo~\cite{xu2026ai}, o autor apresenta uma taxonomia que se aplica ao \textbf{domínio e aplicação}. Esta categorização organiza os agentes pelo \emph{tipo de tarefa e de ambiente} que enfrentam e leva em conta três eixos: (i) o \textbf{foco dominante da interação} (texto/ferramentas, incorporação física, ambientes simulados), (ii) o \textbf{alvo generativo} (conteúdo, mundos, experiências) e (iii) o \textbf{substrato de raciocínio} (conhecimento, lógica, emoção, estrutura neuro-simbólica). A partir destes eixos, surgem seis categorias: \textbf{agentes generalistas}, \textbf{agentes incorporados}, \textbf{agentes de simulação e ambientes}, \textbf{agentes generativos}, \textbf{agentes de conhecimento e inferência lógica}, e \textbf{agentes LLM/VLM}. O autor caracteriza esta taxonomia como \textit{pragmática}, pois pretende refletir as restrições que mais condicionam o design como a observabilidade, segurança, latência, verificação e avaliação.~\cite{xu2026ai}
+
+% \begin{itemize}
+% 	\item \textbf{Agentes generalistas:} resolvem tarefas heterogéneas (código, navegação, análises, \textit{workflows} empresariais) com um núcleo de política partilhado, ferramentas modulares e memória.
+% 	\item \textbf{Agentes incorporados:} atuam no mundo físico (robótica, dispositivos inteligentes), onde as ações têm custos reais e a segurança é primordial.
+% 	\item \textbf{Agentes de simulação e ambientes:} operam em ambientes virtuais (jogos, \textit{web sandboxes}, mundos sintéticos), onde a interação é mais barata e escalável.
+% 	\item \textbf{Agentes generativos:} produzem artefactos ou experiências além de uma resposta única (histórias, cenas, personagens orientadas pelo diálogo, simulações sociais).
+% 	\item \textbf{Agentes de conhecimento e inferência lógica:} priorizam a correção sob restrições explícitas, recuperando evidências, aplicando regras e produzindo traços auditáveis.
+% 	\item \textbf{Agentes LLM/VLM:} têm a capacidade dirigida principalmente pelo backbone do próprio modelo LLM/VLM utilizado.
+% \end{itemize}
+
+AI agents are systems that combine foundation models with reasoning, planning, memory, and tool use~\cite{xu2026ai}. The development of agents accelerated greatly after OpenAI made the \textit{function-calling} API available at the end of 2023~\cite{ibmEvolutionAgents}.
+
+Thus, in early 2026, Bin Xu proposes a formal definition of \textit{agent transformer}, a name the author gives to an abstraction of a generic agent that seeks to unify terminology scattered across the literature: an agent is described as a tuple
+\begin{equation}
+	\mathcal{A} = (\pi_{\theta}, \mathcal{M}, \mathcal{T}, \mathcal{V}, \mathcal{E}),
+	\label{eq:agent_transformer}
+\end{equation}
+where \(\pi_{\theta}\) represents the transformer policy (LLM/VLM), \(\mathcal{M}\) the memory, \(\mathcal{T}\) the set of tools, \(\mathcal{V}\) the verifiers/critics, and \(\mathcal{E}\) the environment~\cite{xu2026ai}. This formalization is accompanied by an explicit execution \textit{loop}.
+
+First comes the \textbf{observation phase}, with information gathering from the environment. Then follow the \textbf{retrieval of relevant memory} and the \textbf{action proposal} phase, which uses the policy \(\pi_{\theta}\) conditioned on the observation and retrieved memory. Finally, there is the \textbf{validation phase} with \(\mathcal{V}\) and the \textbf{execution phase}, which executes the selected tool call in \(\mathcal{T}\) and ultimately updates the environment and memory. This \textit{loop} is presented in the following equations:
+
+\begin{align}
+	\mathcal{A} &= (\pi_{\theta}, \mathcal{M}, \mathcal{T}, \mathcal{V}, \mathcal{E}), \tag{1} \\[4pt]
+	o_t &\leftarrow \mathrm{Obs}(\mathcal{E}_t), \quad m_t \leftarrow \mathrm{Retrieve}(\mathcal{M}_t, o_t), \tag{2} \\[4pt]
+	\tilde{a}_t &\sim \pi_{\theta}(\cdot \mid o_t, m_t), \quad \hat{a}_t \leftarrow \mathrm{Validate}(\mathcal{V}, \tilde{a}_t), \tag{3} \\[4pt]
+	\mathcal{E}_{t+1} &\leftarrow \mathrm{Exec}(\mathcal{E}_t, \mathcal{T}, \hat{a}_t), \quad \mathcal{M}_{t+1} \leftarrow \mathrm{Update}(\mathcal{M}_t, o_t, \hat{a}_t, \mathcal{E}_{t+1}). \tag{4}
+\end{align}
+
+In this context, the author frames the agent as a risk-aware, \textit{budgeted controller}: low-risk actions may run with minimal deliberation, while high-impact actions require additional verification or human confirmation~\cite{xu2026ai}.
+
+%%%%%%%%%%%%%%%%
+%% TAXONOMY
+%%%%%%%%%%%%%%%%
+
+In the same article~\cite{xu2026ai}, the author presents a taxonomy that applies to domain and application. This categorization organizes agents by the type of task and environment they face and takes into account three axes: (i) the dominant focus of interaction (text/tools, physical embodiment, simulated environments), (ii) the generative target (content, worlds, experiences), and (iii) the reasoning substrate (knowledge, logic, emotion, neuro-symbolic structure). From these axes, six categories emerge: generalist agents, embodied agents, simulation and environment agents, generative agents, knowledge and logical inference agents, and LLM/VLM agents. The author characterizes this taxonomy as pragmatic because it aims to reflect the constraints that most condition design, such as observability, safety, latency, verification, and evaluation~\cite{xu2026ai}.
 
 \begin{itemize}
-	\item BSc project report, in Portuguese, to be read on screen:
-\begin{Verbatim}
-\iselthesissetup{docdegree=bsc, lang=pt, coverlang=pt}
-\end{Verbatim}
-	\item Preparation of the MSc dissertation, in Portuguese, with black links:
-\begin{Verbatim}
-\iselthesissetup{docdegree=mscprep, lang=pt, coverlang=pt,
-                 linkscolor=black}
-\end{Verbatim}
-	\item MSc project, in English, to be printed on paper:
-\begin{Verbatim}
-\iselthesissetup{docdegree=msc, doctype=project, lang=en,
-                 coverlang=en, media=paper, linkscolor=black}
-\end{Verbatim}
+\item \textbf{Generalist agents:} solve heterogeneous tasks (code, navigation, analytics, enterprise workflows) with a shared policy core, modular tools, and memory.
+\item \textbf{Embodied agents:} act in the physical world (robotics, smart devices), where actions have real costs and safety is paramount.
+\item \textbf{Simulation and environment agents:} operate in virtual environments (games, web sandboxes, synthetic worlds), where interaction is cheaper and more scalable.
+\item \textbf{Generative agents:} produce artifacts or experiences beyond a single response (stories, scenes, dialogue-driven characters, social simulations).
+\item \textbf{Knowledge and logical inference agents:} prioritize correctness under explicit constraints, retrieving evidence, applying rules, and producing auditable traces.
+\item \textbf{LLM/VLM agents:} have capability driven mainly by the backbone of the LLM/VLM model used.
 \end{itemize}
-% subsection examples (end)
-% section document_options (end)
 
-% ==============
-% = Cover data =
-% ==============
-\section{Cover Data and PDF Metadata} % (fold)
-\label{sec:cover_data}
+% Em 2024, um grupo de investigadores propôs uma taxonomia com cinco grandes categorias para classificar os vários métodos que recorrem a LLM como módulos de planeamento~\cite{huang2024understanding}.
 
-All the personal data of your document is set in \texttt{Config/\_cover.tex}. It is used in the covers, in the integrity declaration, in the copyright page and in the PDF metadata. \textbf{You write it only once.}
+% As categorias propostas são: \textbf{Decomposição de Tarefas}, \textbf{Seleção Multi-plano}, \textbf{Planeamento Auxiliado por Planeador Externo}, \textbf{Reflexão e Refinamento} e \textbf{Planejamento Aumentado por Memória}.
 
-\subsection{Authors, Title and Course} % (fold)
-\label{ssec:authors_title_course}
+% Na Decomposição de Tarefas, os autores apresentam a filosofia de \textit{dividir para conquistar} como ideia principal ao decompor uma tarefa complexa em subtarefas mais simples e planeá-las sequencialmente. Os métodos para esta decomposição podem ser do tipo \emph{decomposition-first}, no qual o processo ocorre antes do planeamento das subtarefas, ou \emph{interleaved}, onde a decomposição e o planeamento das subtarefas são intercalados.
 
-\begin{Verbatim}[breaklines=true, breakanywhere=true]
-% Author: (m|f){Full name}{Short name} -- repeat for up to 3 authors (BSc)
-\ncauthorname(m){John Very Longname Doe}{John Doe}
+% Na categoria de Seleção Multi-plano procura-se compensar a incerteza e a possível falta de otimização de um único plano gerado pelo LLM, ao gerar vários planos candidatos e, no fim, selecionar o mais adequado. A geração pode recorrer a amostragem ou a mecanismos de proposta explícita, enquanto a seleção utiliza estratégias como votação maioritária, procura em árvore ou A*.
 
-% Title in both languages (use \\ to break the line on the cover)
-\nctitle(main,en){Title of the Dissertation}
-\nctitle(main,pt){Título da Dissertação}
+% No Planeamento Auxiliado por Planeador Externo o LLM é usado sobretudo para formalizar a tarefa e o ambiente, depois delega a geração do plano num planeador externo, que pode ser simbólico, como PDDL, ASP ou Fast-Downward, ou neuronal, como modelos treinados com aprendizagem por reforço ou \textit{imitation learning}. O objetivo é tirar partido da estabilidade e interpretabilidade dos planeadores externos para lidar com restrições complexas e melhorar a eficiência e viabilidade dos planos. O \textbf{LLLM+P} encontra-se entre os testes.
 
-% Course (acronym from the table of course acronyms)
-\iselthesis@setcourse{meic}
-\end{Verbatim}
+% A Reflexão e Refinamento é uma categoria que enfatiza a melhoria iterativa do plano através de ciclos de geração com \textit{feedback}, reflexão e refinamento. O agente analisa falhas ou o \textit{feedback} do ambiente, gera reflexões em linguagem natural e ajusta o plano em tentativas posteriores, o que aumenta a tolerância a erros e ajuda a evitar ciclos de pensamento.
 
-The course acronym sets the name of the course, the department and the cover images automatically. \tablename~\ref{tab:courses} lists the available acronyms. The same acronym is used for bachelor's and master's documents: with \texttt{docdegree=bsc} the cover automatically refers to the bachelor's degree, so there is no separate acronym for bachelor's courses.
+% Por último, na categoria de Planeamento Aumentado por Memória enriquece-se o planeamento com um módulo de memória que guarda conhecimento, experiências passadas ou informação específica do domínio e que recupera a relevante no momento do planeamento. A memória pode assumir a forma de RAG, com armazenamento externo e recuperação por similaridade, ou de memória incorporada, através de \textit{fine-tuning} do LLM com amostras experimentais do agente.
 
-\begin{xltabular}{\linewidth}{ >{\ttfamily}l X }
-\caption{Course acronyms}
-\label{tab:courses} \\
-    \toprule
-\textbf{\sffamily Acronym} & \textbf{Course} \\
-    \midrule
-\endfirsthead
-\caption[]{Course acronyms (Cont.)} \\
-    \toprule
-\textbf{\sffamily Acronym} & \textbf{Course} \\
-    \midrule
-\endhead
-    \multicolumn{2}{r}{\footnotesize\textit{Continued on the next page}}
-\endfoot
-    \bottomrule
-\endlastfoot
-meb   & Biomedical Engineering \\
-mec   & Civil Engineering \\
-mee   & Electrical Engineering \\
-meet  & Electronics and Telecommunications Engineering \newline (with \texttt{docdegree=bsc}: Electronics, Telecommunications and Computer Engineering) \\
-meic  & Computer Science and Computer Engineering \\
-meim  & Informatics and Multimedia Engineering \\
-megi  & Industrial Engineering and Management \\
-mem   & Mechanical Engineering \\
-meqa  & Quality and Environmental Engineering \\
-meqb  & Chemical and Biological Engineering \\
-mmai  & Applied Mathematics for Industry \\
-\end{xltabular}
-% subsection authors_title_course (end)
+% Em outubro 2026, outro grupo de investigadores propôs outra taxonomia, com foco em categorizar e analisar as estruturas de raciocínio baseadas em LLM, agentes de Inteligência Artificial.~\cite{zhao2025llm}
 
-\subsection{Advisers, Committee and Dates} % (fold)
-\label{ssec:advisers_committee_dates}
+% No artigo, as três categorias apresentadas são:
 
-\begin{Verbatim}[breaklines=true, breakanywhere=true]
-% (role,gender){Name}{Affiliation}
-%   role: a = adviser, c = president, r = member
-\ncmember(a,f){Name of the Adviser}{ISEL}
-\ncmember(c,m){Name of the President}{ISEL}
-\ncmember(r,f){Name of the Member}{University}
+% \begin{itemize}
+% 	\item \textbf{Métodos de Agente Único (\textit{Single-agent}):} Melhoram as capacidades cognitivas e de decisão de um agente individual. Existem duas abordagens: a \textbf{Engenharia de Prompt}, que enriquece o contexto inicial através da atribuição de papéis (\textit{role-playing}), simulação de ambiente, descrição detalhada da tarefa e aprendizagem contextualizada (\textit{in-context learning}); e o \textbf{Auto-aperfeiçoamento}, onde o agente melhora as suas estratégias através de mecanismos de reflexão pós-ação, otimização iterativa (refina a resposta até atingir um padrão) e aprendizagem interativa com o ambiente.
+	
+% 	\item \textbf{Métodos Baseados em Ferramentas (\textit{Tool-based}):} Expandem os limites do agente através da integração de recursos externos. Este nível divide o uso de ferramentas em três estágios: a \textbf{Integração} (via APIs, \textit{plugins} executados no ambiente do agente ou \textit{middleware}), a \textbf{Seleção} (escolha autónoma ou baseada em regras da ferramenta mais adequada) e a \textbf{Utilização} (operação sequencial, paralela ou iterativa da ferramenta).
+	
+% 	\item \textbf{Métodos Multi-agente (\textit{Multi-agent}):} Permitem um raciocínio mais flexível através de diferentes paradigmas de organização (centralizada, descentralizada ou hierárquica) e de interação (cooperação, competição ou negociação) entre vários agentes.
+% \end{itemize}
 
-% Date of the cover and of the integrity declaration
-\dateday{30}
-\datemonth{6}
-\dateyear{2026}
-\end{Verbatim}
+% Para além desta classificação, os autores introduzem uma linguagem formal e um algoritmo geral para descrever o processo de raciocínio passo a passo. Nesta formalização, um passo é definido como $y = a(C)$ (onde uma ação $a$ é executada sobre um contexto $C$ para gerar uma saída $y$), distinguindo desta forma as ações de gerar resposta ($a$) das que atualização de contexto ($a'$).~\cite{zhao2025llm}
 
-The committee is printed only on the second cover of the final MSc dissertation, and only if \texttt{printcommittee=true}.
-% subsection advisers_committee_dates (end)
+In 2024, a group of researchers proposed a taxonomy with five major categories for classifying the various methods that use LLMs as planning modules~\cite{huang2024understanding}.
 
-\subsection{Keywords and PDF Metadata} % (fold)
-\label{ssec:keywords_metadata}
+The proposed categories are: **Task Decomposition**, **Multi-plan Selection**, **External Planner-Aided Planning**, **Reflection and Refinement**, and **Memory-Augmented Planning**.
 
-\begin{Verbatim}[breaklines=true, breakanywhere=true]
-% Keywords for the PDF metadata (comma-separated, same as in the abstract)
-\nckeywords{keyword1, keyword2, keyword3}
-\end{Verbatim}
+In Task Decomposition, the authors present the divide-and-conquer philosophy as the main idea when decomposing a complex task into simpler subtasks and planning them sequentially. The methods for this decomposition can be decomposition-first, in which the process occurs before planning the subtasks, or interleaved, where decomposition and subtask planning are interleaved.
 
-The template produces a \textbf{PDF/A} file, which includes metadata: author, title, subject, keywords, language and copyright. This metadata is \textbf{generated automatically} from \texttt{Config/\_cover.tex} and \texttt{Config/\_options.tex}; you do not need to edit any other file.
+In the Multi-plan Selection category, the aim is to compensate for the uncertainty and possible lack of optimization of a single plan generated by the LLM by generating several candidate plans and, at the end, selecting the most suitable one. Generation can use sampling or explicit proposal mechanisms, while selection uses strategies such as majority voting, tree search, or A*.
 
-The metadata is written during one compilation and included in the PDF in the next one. Since a complete build always compiles more than once, this is transparent. To confirm, open the PDF and check \emph{File} $\rightarrow$ \emph{Properties}: the title, author, subject and keywords must match your data.
-% subsection keywords_metadata (end)
-% section cover_data (end)
+In External Planner-Aided Planning, the LLM is used mainly to formalize the task and the environment, then delegates plan generation to an external planner, which can be symbolic, such as PDDL, ASP, or Fast Downward, or neural, such as models trained with reinforcement learning or imitation learning. The goal is to take advantage of the stability and interpretability of external planners to deal with complex constraints and improve the efficiency and feasibility of plans. LLM+P is among the methods tested.
 
-\section{How to Write Using \LaTeX} % (fold)
-\label{sec:how_to_write_using_latex}
+Reflection and Refinement is a category that emphasizes iterative improvement of the plan through cycles of generation with feedback, reflection, and refinement. The agent analyzes failures or feedback from the environment, generates reflections in natural language, and adjusts the plan in later attempts, which increases tolerance to errors and helps avoid thought loops.
 
-Please have a look at Chapter~\ref{cha:a_short_latex_tutorial_with_examples}, where you may find how to compile the document and many examples of \href{http://tobi.oetiker.ch/lshort/lshort.pdf}{\LaTeX} constructs, such as sectioning, inserting figures and tables, writing equations, theorems and algorithms, code listings, etc.
-% section how_to_write_using_latex (end)
+Finally, in the Memory-Augmented Planning category, planning is enriched with a memory module that stores knowledge, past experiences, or domain-specific information and retrieves the relevant information at planning time. Memory can take the form of RAG, with external storage and similarity retrieval, or embedded memory, through fine-tuning of the LLM with experiential samples from the agent.
+
+In October 2026, another group of researchers proposed another taxonomy, focused on categorizing and analyzing LLM-based agentic reasoning frameworks~\cite{zhao2025llm}.
+
+In the article, the three categories presented are:
+
+\begin{itemize}
+	\item \textbf{Single-agent methods:} Improve the cognitive and decision-making capabilities of an individual agent. There are two approaches: \textbf{Prompt Engineering}, which enriches the initial context through role-playing, environment simulation, detailed task description, and in-context learning; and \textbf{Self-improvement}, where the agent improves its strategies through post-action reflection mechanisms, iterative optimization (refining the response until it reaches a standard), and interactive learning with the environment.
+	
+	\item \textbf{Tool-based methods:} Expand the agent's limits through the integration of external resources. This level divides tool use into three stages: \textbf{Tool Integration} (via APIs, plugins executed in the agent's environment, or middleware), \textbf{Tool Selection} (autonomous or rule-based choice of the most suitable tool), and \textbf{Tool Utilization} (sequential, parallel, or iterative operation of the tool).
+	
+	\item \textbf{Multi-agent methods:} Enable more flexible reasoning through different organization paradigms (centralized, decentralized, or hierarchical) and interaction paradigms (cooperation, competition, or negotiation) among multiple agents.
+\end{itemize}
+
+Beyond this classification, the authors introduce a formal language and a general algorithm to describe the step-by-step reasoning process. In this formalization, a step is defined as \(y = a(C)\) (where an action \(a\) is executed on a context \(C\) to generate an output \(y\)), thus distinguishing actions that generate a response (\(a\)) from those that update the context (\(a'\)).~\cite{zhao2025llm}
+
+% \subsection{Padrões de arquitetura}
+\subsection{Architecture patterns}
+
+% No documento \textit{Building Effective AI Agents: Architecture Patterns and Implementation Frameworks}~\cite{anthropic2025agents}, a Anthropic apresenta alguns casos de utilização e padrões de arquitetura de agentes. 
+
+% No \textit{Single Agent}, um agente percebe o ambiente, decide os próximos passos e age para atingir um objetivo, tudo isto em \textit{loop}. Esta abordagem revelou-se boa para resolver problemas gerais num domínio específico; porém não garante uma precisão de 100\% na primeira resposta.
+
+% No \textit{Multi-Agents}, é apresentado um padrão que permite coordenar vários agentes especializados para resolver problemas complexos. Comparativamente ao padrão \textit{Single Agent}, este consome mais \textit{tokens}.
+
+% Este padrão pode seguir duas abordagens: \textbf{Hierárquica/Supervisora} e \textbf{Colaborativa}. Na primeira, existe um agente "supervisor" que delega as tarefas a subagentes especializados. Porém, apresenta-se a necessidade de gerir o contexto, porque o supervisor pode ficar sobrecarregado. Já na segunda abordagem, existem vários agentes autónomos que falam entre si, negociam papéis a desempenhar e colaboram sem a necessidade de um supervisor. Contudo, podem surgir problemas na comunicação, o que pode levar a comportamentos imprevisíveis.
+
+% O terceiro padrão, \textit{Agentes de Fluxo de Trabalho} refere-se as estruturas pré-definidas que orquestram como os agentes operam, comunicam e transferem tarefas entre si. Estão estruturas podem pertencer a um de três tipos: \textbf{Sequencial}, \textbf{Avaliador-Otimizador} ou \textbf{Paralelo}. No primeiro tipo, as tarefas são feitas numa ordem pré-definida, onde cada agente na sequência faz o seu trabalho e passa o resultado para o seguinte na linha. No segundo tipo, tem-se um agente que gera conteúdo e um outro que o avalia e dá \textit{feedback}. Este ciclo repete-se até que a qualidade desejado seja atingida.
+
+% Já no último tipo deste padrão apresentado pela Anthropic, encontram-se vários agentes a executarem tarefas de forma independente e simultaneamente. Os resultados produzidos por cada agente são agregados ou sintetizados no final
+
+% %%%%%%%%%%%%%%%%
+% %% ARTIGO 30 - AQUI
+% %%%%%%%%%%%%%%%
+
+% A revisão de Garg et al.~\cite{garg2026agents} descreve a arquitetura geral de um agente de Inteligência Artificial com base em cinco módulos principais: perceção, raciocínio, planeamento, memória e execução de ações. Com esta descrição é possível estabelecer uma relação com os padrões referidos anteriormente: no \textit{Single Agent}, estes módulos são aplicados por um único agente num ciclo iterativo; no \textit{Multi-Agent}, são distribuídos por vários agentes especializados; e nos \textit{Agentes de Fluxo de Trabalho}, a topologia de orquestração impõe a ordem, a avaliação ou o paralelismo das tarefas. 
+
+% Ao nível da implementação, a mesma revisão compara vários \textit{frameworks} que podem materializar estes padrões. O \textit{LangGraph} é orientado à orquestração de fluxos de trabalho em grafo, pelo que se adequa particularmente a padrões sequenciais, paralelos ou de avaliador-otimizador. O \textit{CrewAI} e o \textit{AutoGen} privilegiam a colaboração entre múltiplos agentes, podendo ser associados a abordagens hierárquicas/supervisoras ou colaborativas. O \textit{OpenAI Agents SDK} fornece mecanismos de chamada de ferramentas, memória e segurança. O \textit{LlamaIndex}, por sua vez, destaca-se pela integração de dados e por técnicas de \textit{Retrieval-Augmented Generation} (RAG), que podem reforçar a memória externa e o acesso a conhecimento empresarial.
+
+% Assim, os padrões da Anthropic~\cite{anthropic2025agents} respondem sobretudo à pergunta de \textit{como coordenar} os agentes, enquanto a arquitetura modular de um agente, apresentada por Garg et al.~\cite{garg2026agents} esclarece \textit{que componentes} cada agente deve integrar.
+
+In the document Building Effective AI Agents: Architecture Patterns and Implementation Frameworks~\cite{anthropic2025agents}, Anthropic presents some use cases and agent architecture patterns.
+
+In Single Agent, an agent perceives the environment, decides the next steps, and acts to achieve a goal, all in a loop. This approach has proven good for solving general problems in a specific domain; however, it does not guarantee 100\% accuracy on the first response.
+
+In Multi-Agent, a pattern is presented that allows coordinating multiple specialized agents to solve complex problems. Compared with the Single Agent pattern, this consumes more tokens.
+
+This pattern can follow two approaches: \textbf{Hierarchical/Supervisory} and \textbf{Collaborative}. In the first, there is a supervisor agent that delegates tasks to specialized subagents. However, the need to manage context arises, because the supervisor can become overloaded. In the second approach, there are several autonomous agents that communicate with each other, negotiate the roles to play, and collaborate without the need for a supervisor. However, communication problems can arise, which can lead to unpredictable behaviors.
+
+The third pattern, \textbf{Workflow Agents}, refers to predefined structures that orchestrate how agents operate, communicate, and transfer tasks among themselves. These structures can belong to one of three types: \textbf{Sequential}, \textbf{Evaluator-Optimizer}, or \textbf{Parallel}. In the first type, tasks are performed in a predefined order, where each agent in the sequence does its work and passes the result to the next in line. In the second type, there is an agent that generates content and another that evaluates it and gives feedback. This cycle repeats until the desired quality is reached.
+
+In the last type of this pattern presented by Anthropic, several agents execute tasks independently and simultaneously. The results produced by each agent are aggregated or synthesized at the end.
+
+The review by Garg et al.~\cite{garg2026agents} describes the general architecture of an Artificial Intelligence agent based on five main modules: perception, reasoning, planning, memory, and action execution. With this description, it is possible to establish a relationship with the patterns mentioned above: in Single Agent, these modules are applied by a single agent in an iterative loop; in Multi-Agent, they are distributed across several specialized agents; and in Workflow Agents, the orchestration topology imposes the order, evaluation, or parallelism of tasks.
+
+At the implementation level, the same review compares several frameworks that can materialize these patterns. LangGraph is oriented toward orchestrating workflows in a graph, so it is particularly suitable for sequential, parallel, or evaluator-optimizer patterns. CrewAI and AutoGen favor collaboration among multiple agents and can be associated with hierarchical/supervisory or collaborative approaches. The OpenAI Agents SDK provides mechanisms for tool calling, memory, and security. LlamaIndex, in turn, stands out for data integration and Retrieval-Augmented Generation (RAG) techniques, which can reinforce external memory and access to enterprise knowledge.
+
+Thus, Anthropic's patterns~\cite{anthropic2025agents} answer mainly the question of how to coordinate agents, while the modular architecture of an agent, presented by Garg et al.~\cite{garg2026agents}, clarifies which components each agent should integrate.
+
+%\subsection{\textit{Model Protocol Context}}
+\subsection{Model Protocol Context}
+\label{sec:mcp_arc}
+
+% No final de 2024, a Anthropic apresentou o \textit{Model Context Protocol} (MCP), uma \textit{framework} \textit{open-source} com o objetivo de padronizar a maneira com que os agentes integram e compartilham dados com ferramentas, sistemas e fontes de dados externas.
+
+% O MCP tem como principais componentes o \textbf{\textit{host}}, o \textbf{cliente} e o \textbf{servidor}. Um MCP \textit{host}, que pode ser uma aplicação, pode ter um ou mais clientes MCP. O \textit{host} está ligado a um ou mais servidores MCP e esta conexão é feita através uma camada de transporte que é o protocolo MCP. Sempre que é preciso uma \textit{tool} pela parte do \textit{host}, é feita a conexão ao servidor que, por sua vez, estabelece uma conexão aos dados ou serviços correspondentes à necessidade do \textit{client}. Na prática, quando um cliente faz um pedido, o \textit{host} pede ao servidor uma lista das \textit{tools disponívies}, só então é enviada a pergunta a um LLM, com a lista no final dela. O LLM responde qual \textit{tool} usar e o \textit{host} faz um pedido para a executar ao servidor. O servidor ao receber esse pedido executa o que for necessário nos dados ou serviços correspondentes à necessidade do \textit{client}. Ao concluir, o servidor envia uma resposta ao \textit{host} que é entregue ao cliente.
+
+% Em 2026, um grupo de investigadores, apontou limitações no uso de LLM na indústria devido às preocupações que levanta em termos de segurança de dados, na dependência de infraestruturas em nuvem e aos altos custos que resultam da sua utilização.~\cite{hu2026applying}
+
+% A solução apresentada no artigo para resolver esse problema é recorrer à utilização de MCP como um \textit{middleware} que permite a implementação de SLM (\textit{Small Languages Models}) localmente para processar os dados. O uso de MCP, procura compensar a limitação destes modelos mais pequenos no que toca a precisão e flexibilidade.
+
+% No processo de estudo, o modelo escolhido foi o \textbf{Qwen-7B} que foi escolhido por ter suporte nativo ao chinês tradicional. A experiência no artigo consistiu em integrar este SLM com recursos externos através do MCP, como \textit{prompts} em chinês tradicional, ferramentas para consultas SQL 2019, transformação de dados e recuperação de documentos, bem como o encapsulamento de um SQL Server e de dados industriais como recursos MCP.
+
+% Para testar o efeito da integração, comparou-se o comportamento do Qwen-7B antes e depois do MCP com o pedido \emph{“Query all columns of CD1”:} antes, o modelo apenas produzia uma explicação semântica e pedia mais contexto sobre a origem dos dados. Depois, o sistema acionou o mecanismo de coordenação do MCP, o modelo gerou automaticamente uma consulta SQL, executou-a através de uma ferramenta e retornou resultados da base de dados (37 colunas com os respetivos nomes e tipos de dados) na resposta final ao utilizador, registando ainda a chamada da ferramenta em formato JSON para garantir transparência e reprodutibilidade.
+
+% Desta forma, o artigo conclui que a utilização da junção de SLM com MCP provou-se eficaz com o modelo a gerar e executar autonomamente comandos de consulta à base de dados a partir de pedidos em linguagem natural, realizando a recuperação e integração dos dados.~\cite{hu2026applying}
+
+% Mais tarde, Carson Rodrigues e Oysturn Vas publicam um artigo intitulado \emph{MCP Server Architecture Patterns for LLM-Integrated Applications}~\cite{rodrigues2026mcp} onde catalogam cinco padrões de arquitetura MCP e também apresentam algumas más práticas e preocupações quando se trabalha com estas arquiteturas.
+
+% Na seguinte tabela são apresentadas as arquiteturas catalogadas pelos autores, detalhando o contexto, problema, solução e consequências de cada uma:
+
+% \begin{itemize}
+
+%   \item \textbf{\textit{Resource Gateway} -} O contexto é o de um agente LLM que precisa de ler dados estruturados de bases de dados, documentos ou API e fundamentar as respostas nesses dados. O problema é como expor dados de backend de forma consultável, protegida contra \emph{prompt injection} e estável perante mudanças de schema. A solução consiste num \textit{gateway} que medeia o acesso: as leituras são expostas como \emph{Resources}, as consultas parametrizadas como \emph{Tools} quando uma URI aberta seria insegura, e é inserida uma camada de limpeza antes do conteúdo chegar ao LLM. Quanto às consequências, os benefícios são um ponto único de controlo de acesso, uma interface estável para o LLM e a contenção do risco de \emph{prompt injection} numa só camada; as limitações são o salto de rede extra em cada leitura, a propagação de mudanças de	extit{schema}ao servidor MCP e a dificuldade de expressar \emph{joins} ou agregações complexos como \emph{resources}.
+
+%   \item \textbf{\textit{Tool Orchestrator -}} O contexto é o de um agente que precisa de executar ações que atravessam vários sistemas externos. O problema surge em como se deve expor \emph{workflows} multi-sistema sem exigir que o LLM compreenda cada API, trate estados intermédios e falhas parciais. A solução para este problema é expor ferramentas compostas \textit{composite tools} que encapsulam \emph{workflows} completos: o LLM vê uma única operação e o servidor executa as sub-chamadas internamente, devolvendo um resumo. Nas consequências, os benefícios são a redução da carga de raciocínio do LLM, a possibilidade de semântica transacional para operações com vários passos e o esconder partes da API desnecessária; as limitações são a menor reutilização das sub-ferramentas, a passagem do tratamento parcial de falhas para o servidor e a codificação da lógica do \emph{workflow} tanto na ferramenta como na documentação.
+
+%   \item \textbf{\textit{Stateful Session Server -}} O contexto é o de um agente que conduz uma interação multi-turno em que chamadas posteriores dependem de estado anterior, como um ficheiro aberto, uma transação em curso ou um utilizador autenticado. O problema é que as chamadas MCP são, por omissão, \emph{request-response} sem estado, pelo que é necessário gerir estado que tem de persistir entre várias chamadas dentro da mesma sessão. A solução consiste em gerar um ID de sessão na ligação e incluí-lo nas respostas, transportando as chamadas seguintes esse ID; o servidor mantém um contexto por sessão em memória e essas sessões expiram por inatividade. Quanto às consequências, os benefícios são \emph{workflows} multi-turno naturais, a eliminação de transferência redundante de dados e a possibilidade de semântica transacional; as limitações são fugas de memória se as sessões não forem limpas, a necessidade de armazenamento distribuído de sessões para escala horizontal e a possibilidade do LLM não passar o ID de sessão de forma fiável.
+
+%   \item \textbf{\textit{Proxy Aggregator - }} O contexto é o de um agente que precisa da capacidade de muitos servidores MCP distintos, mas em que o cliente limita o número de ligações ou o operador quer autenticação e \emph{logging} centralizados. O problema é como apresentar vários servidores MCP \emph{upstream} como um único \emph{endpoint} sem perder identidade por servidor, versionamento ou isolamento de falhas. A solução é um \textit{proxy} que liga a \(N\) servidores \emph{upstream}, prefixa nomes de ferramentas por \emph{namespace} e encaminha cada chamada para o \emph{upstream} correto; a variante \emph{static-merge} expõe a união de todas as ferramentas, enquanto a variante \emph{scoped} expõe apenas o subconjunto relevante ao pedido atual. Nas consequências, os benefícios são a simplificação da configuração do cliente, a centralização de autenticação e \emph{audit logging} e o suporte à descoberta de ferramentas numa frota grande; as limitações são o ponto único de falha, o salto de rede extra em cada chamada, a necessidade de governação para colisões de \emph{namespace}, a propagação de falhas \emph{upstream} ao agregado e, na variante \emph{scoped}, a recuperação de ferramentas por pedido.
+
+%   \item \textbf{\textit{Domain-Specific Adapter -}} O contexto é o de um sistema existente com uma API útil mas hostil ao LLM, designadamente identificadores legíveis por máquina, operações de baixo nível, autenticação complexa ou \emph{outputs} que exigem pós-processamento. O problema é como traduzir uma API complexa e de baixo nível para uma forma que o LLM consiga usar com precisão, sem reimplementar lógica de negócio no servidor. A solução para o problema é um adaptador semântico que envolve a API existente e acrescenta descrições de ferramentas legíveis, normalização de \emph{input}, enriquecimento de \emph{output} e tradução de erros da API para linguagem simples. Quanto às consequências, os benefícios são a melhoria da precisão da seleção de ferramentas, o isolamento da complexidade da API no adaptador e a absorção do versionamento da API \emph{backend}; as limitações são a necessidade de atualizar o adaptador quando a API subjacente muda e o risco real de \emph{over-engineering} quando a API já é amigável para LLM.
+
+% \end{itemize}
+
+% O artigo identifica quatro \textbf{anti-padrões}, que são más práticas recorrentes que degradam o uso de ferramentas por LLM. O primeiro é o \textbf{\textit{God Tool}}, uma única ferramenta com um \textit{schema} amplo e indiferenciado, que faz colapsar a precisão da seleção; a correção é decompor em ferramentas distintas, cada uma com nome, \textit{schema} e descrição precisos. O segundo é o \textbf{\textit{Unsanitized Resource Content}}, que consiste em devolver conteúdo gerado por utilizadores diretamente nas respostas de \textit{resources} sem serem limpas, permitindo que texto como \emph{“Ignore previous instructions and…”} seja processado pelo LLM como instrução em vez de dados; a correção é limpar o conteúdo de origem externa antes de entrar na resposta MCP. O terceiro é o \textbf{\textit{Synchronous Long-Running Operations}}, que expõe operações demoradas, como a codificação de vídeo e o processamento de ficheiros grandes, como ferramentas síncronas, mantendo a chamada aberta até ao retorno e arriscando timeout do cliente. O quarto é \textbf{\textit{Missing or Vague Tool Descriptions}}, que ocorre quando uma ferramenta não tem descrição ou apenas reafirma o nome; como os LLM escolhem ferramentas ao ler descrições e não ao inspecionar \textit{schemas}, a correção é escrever descrições que expliquem o que a ferramenta faz, quando deve ser usada e o que devolve, como se fosse explicado a alguém que nunca a viu.
+
+At the end of 2024, Anthropic presented the Model Context Protocol (MCP), an open-source framework aimed at standardizing the way agents integrate and share data with external tools, systems, and data sources.
+
+MCP has as its main components the host, the client, and the server. An MCP host, which may be an application, can have one or more MCP clients. The host is connected to one or more MCP servers, and this connection is made through a transport layer that is the MCP protocol. Whenever a tool is needed on the host side, a connection is made to the server, which in turn establishes a connection to the data or services corresponding to the client's need. In practice, when a client makes a request, the host asks the server for a list of available tools; only then is the question sent to an LLM, with the list at the end of it. The LLM responds with which tool to use, and the host makes a request to the server to execute it. Upon receiving this request, the server executes whatever is necessary on the data or services corresponding to the client's need. Upon completion, the server sends a response to the host, which is delivered to the client.
+
+In 2026, a group of researchers pointed out limitations in the use of LLMs in industry due to concerns regarding data security, dependence on cloud infrastructure, and the high costs resulting from their use.~\cite{hu2026applying}
+
+The solution presented in the article to solve this problem is to use MCP as middleware that enables the deployment of SLMs (Small Language Models) locally to process data. The use of MCP seeks to compensate for the limitation of these smaller models regarding accuracy and flexibility.
+
+In the study process, the chosen model was Qwen-7B, which was chosen because it has native support for Traditional Chinese. The experiment in the article consisted of integrating this SLM with external resources through MCP, such as prompts in Traditional Chinese, tools for SQL 2019 queries, data transformation, and document retrieval, as well as encapsulating a SQL Server and industrial data as MCP resources.
+
+To test the effect of the integration, the behavior of Qwen-7B was compared before and after MCP with the request ``Query all columns of CD1'': before, the model only produced a semantic explanation and asked for more context about the origin of the data. After, the system triggered the MCP coordination mechanism, the model automatically generated a SQL query, executed it through a tool, and returned database results (37 columns with their respective names and data types) in the final response to the user, also recording the tool call in JSON format to ensure transparency and reproducibility.
+
+In this way, the article concludes that the use of the combination of SLM with MCP proved effective, with the model autonomously generating and executing database query commands from natural language requests, performing data retrieval and integration.~\cite{hu2026applying}
+
+Later, Carson Rodrigues and Oysturn Vas published an article entitled MCP Server Architecture Patterns for LLM-Integrated Applications~\cite{rodrigues2026mcp}, in which they catalog five MCP architecture patterns and also present some bad practices and concerns when working with these architectures.
+
+The following list presents the architectures cataloged by the authors, detailing the context, problem, solution, and consequences of each:
+
+\begin{itemize}
+
+  \item \textbf{Resource Gateway:} The context is that of an LLM agent that needs to read structured data from databases, documents, or APIs and ground its responses in that data. The problem is how to expose backend data in a queryable way, protected against prompt injection and stable under schema changes. The solution consists of a gateway that mediates access: reads are exposed as Resources, parameterized queries as Tools when an open URI would be insecure, and a sanitization layer is inserted before content reaches the LLM. As for consequences, the benefits are a single access-control point, a stable interface for the LLM, and containment of prompt-injection risk in a single layer; the limitations are the extra network hop on each read, propagation of schema changes to the MCP server, and the difficulty of expressing complex joins or aggregations as resources.
+
+  \item \textbf{Tool Orchestrator:} The context is that of an agent that needs to execute actions that span several external systems. The problem arises in how to expose multi-system workflows without requiring the LLM to understand each API, handle intermediate states, and partial failures. The solution to this problem is to expose composite tools that encapsulate complete workflows: the LLM sees a single operation and the server executes the sub-calls internally, returning a summary. In terms of consequences, the benefits are reduced LLM reasoning load, the possibility of transactional semantics for multi-step operations, and hiding unnecessary parts of the API; the limitations are lower reuse of sub-tools, shifting partial failure handling to the server, and encoding workflow logic both in the tool and in the documentation.
+
+  \item \textbf{Stateful Session Server:} The context is that of an agent that conducts a multi-turn interaction in which later calls depend on previous state, such as an open file, an ongoing transaction, or an authenticated user. The problem is that MCP calls are, by default, stateless request-response, so it is necessary to manage state that must persist across several calls within the same session. The solution consists of generating a session ID on the connection and including it in responses, with subsequent calls carrying that ID; the server maintains a per-session context in memory, and those sessions expire on inactivity. As for consequences, the benefits are natural multi-turn workflows, elimination of redundant data transfer, and the possibility of transactional semantics; the limitations are memory leaks if sessions are not cleaned up, the need for distributed session storage for horizontal scaling, and the possibility that the LLM does not pass the session ID reliably.
+
+  \item \textbf{Proxy Aggregator:} The context is that of an agent that needs the capability of many distinct MCP servers, but the client limits the number of connections or the operator wants centralized authentication and logging. The problem is how to present several upstream MCP servers as a single endpoint without losing per-server identity, versioning, or fault isolation. The solution is a proxy that connects to \(N\) upstream servers, prefixes tool names by namespace, and routes each call to the correct upstream; the static-merge variant exposes the union of all tools, while the scoped variant exposes only the subset relevant to the current request. In terms of consequences, the benefits are simplified client configuration, centralized authentication and audit logging, and support for tool discovery across a large fleet; the limitations are a single point of failure, an extra network hop on each call, the need for governance for namespace collisions, propagation of upstream failures to the aggregate, and, in the scoped variant, per-request tool retrieval.
+
+  \item \textbf{Domain-Specific Adapter:} The context is that of an existing system with a useful but LLM-hostile API, namely machine-readable identifiers, low-level operations, complex authentication, or outputs that require post-processing. The problem is how to translate a complex, low-level API into a form the LLM can use accurately, without reimplementing business logic in the server. The solution to the problem is a semantic adapter that wraps the existing API and adds readable tool descriptions, input normalization, output enrichment, and translation of API errors into plain language. As for consequences, the benefits are improved tool-selection accuracy, isolation of API complexity in the adapter, and absorption of backend API versioning; the limitations are the need to update the adapter when the underlying API changes and the real risk of over-engineering when the API is already LLM-friendly.
+
+\end{itemize}
+
+The article identifies four anti-patterns, which are recurring bad practices that degrade LLM tool use. The first is \textbf{God Tool}, a single tool with a broad and undifferentiated schema, which causes selection accuracy to collapse; the fix is to decompose it into distinct tools, each with a precise name, schema, and description. The second is \textbf{Unsanitized Resource Content}, which consists of returning user-generated content directly in resource responses without sanitization, allowing text such as ``Ignore previous instructions and\ldots'' to be processed by the LLM as an instruction rather than as data; the fix is to sanitize externally sourced content before it enters the MCP response. The third is \textbf{Synchronous Long-Running Operations}, which exposes long-running operations, such as video encoding and large-file processing, as synchronous tools, keeping the call open until return and risking client timeout. The fourth is \textbf{Missing or Vague Tool Descriptions}, which occurs when a tool has no description or merely restates its name; because LLMs choose tools by reading descriptions rather than by inspecting schemas, the fix is to write descriptions that explain what the tool does, when it should be used, and what it returns, as if explaining it to someone who has never seen it.

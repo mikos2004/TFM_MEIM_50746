@@ -244,7 +244,7 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 
 ### Progreso
 
-![](https://geps.dev/progress/17.2)
+![](https://geps.dev/progress/21.9)
 
 | Tópico | Elaboração | Tradução | Revisão | Aprovação |
 |---|---|---|---|---|
@@ -257,9 +257,9 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 | Inteligência Artificial no contexto policial | ✅ | ✅ | | |
 | Aprendizagem por Reforço | ✅ | ✅ | | |
 | LLM e planeamento | ✅ | ✅ | | |
-| Conceito de agente e taxonomias | ✅ | | | |
-| Padrões de arquitetura | ✅ | | | |
-| Model Protocol Context | ✅ | | | |
+| Conceito de agente e taxonomias | ✅ | ✅ | | |
+| Padrões de arquitetura | ✅ | ✅ | | |
+| Model Protocol Context | ✅ | ✅ | | |
 | Tabela Resumo dos Artigos | | | | |
 | Metodologias | | | | |
 | Avaliação | | | | |
