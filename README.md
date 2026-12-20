@@ -244,15 +244,15 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 
 ### Progreso
 
-![](https://geps.dev/progress/21.9)
+![](https://geps.dev/progress/37.5)
 
 | Tópico | Elaboração | Tradução | Revisão | Aprovação |
 |---|---|---|---|---|
-| Introdução | | | | |
-| Motivação | | | | |
-| Problema | | | | |
-| Solução | | | | |
-| Objetivo | | | | |
+| Introdução | ✅ | ✅ | | |
+| Motivação | ✅ | ✅ | | |
+| Problema | ✅ | ✅ | | |
+| Solução | ✅ | ✅ | | |
+| Objetivo | ✅ | ✅ | | |
 | Inteligência Artificial e as suas aplicações | ✅ | ✅ | | |
 | Inteligência Artificial no contexto policial | ✅ | ✅ | | |
 | Aprendizagem por Reforço | ✅ | ✅ | | |

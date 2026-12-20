@@ -8,3 +8,68 @@
 \chapter{Introduction}
 \label{cha:intro}
 
+% \section{Contexto e Motivação}
+\section{Context and Motivation}
+
+% A investigação de cibercrimes é uma área que pode tirar imenso proveito do surgimento e do avanço que a Inteligência Artificial teve nos últimos anos. A integração da IA no quotidiano da polícia pode ir desde tarefas simples como resumir relatório ou a transcrição de áudios pertences às investigações. % [mx - art do contex da policia]
+
+% Contudo, em cada investigação, os inpetores lidam com vários dados que precisam de ser tratados e correlacionados, muitas vezes de forma incremental ao longo do tempo, à medida que novas provas surgem. À data de hoje, este trabalho é, em grande parte, feito manualmente e demorada.
+
+% É possível agilizar este processos com a ajuda dos avanços realizados nos estudos dos LLM e das arquiteturas de agentes, nas quais um modelo raciocina, elabora um plano e invoca ferramentas.
+
+% No entanto, vale ressaltar que a utilização destes sistemas num contexto criminal levantam preocupações de segurança, rastreabilidade e controlo humano, pelo que a sua avaliação deve ser feita em ambientes controlados antes de qualquer utilização num caso real.
+
+The investigation of cybercrimes is an area that can greatly benefit from the emergence and advancement that Artificial Intelligence has had in recent years. The integration of AI into the daily work of the police can range from simple tasks such as summarising reports or transcribing audio related to investigations. % [mx - art on police context]
+
+However, in each investigation, inspectors deal with various data that need to be processed and correlated, often incrementally over time, as new evidence emerges. To date, this work is largely done manually and is time-consuming.
+
+It is possible to speed up these processes with the help of advances in LLM studies and agent architectures, in which a model reasons, draws up a plan and invokes tools.
+
+However, it should be noted that the use of these systems in a criminal context raises concerns about safety, traceability and human control, so their evaluation must be carried out in controlled environments before any use in a real case.
+
+% \section{Problema}
+\section{Problem}
+
+% Uma investigação criminal não é um processo simples nem linear. Com a chegada de uma diligência, devem ser tomadas determinadas medidas, independentemente do caso; contudo, existem etapas que variam e que são essenciais para traçar um plano de investigação. Este tipo de tarefa pode ser simplifica se realizada por agentes baseados em LLM.
+
+% Porém, os modelos, nos quais os agentes vão ser baseados precisam de treino para ajustarem-se ao contexto do problema e conseguirem traçar planos de investigação conforme o desejado.
+
+% Desta forma, o problema abordado neste trabalho é como combinar planeamento automático, memória persistente e a utilização de ferramentas numa arquitetura de agentes capaz de ajustar-se à realidade de uma investigação de cibercrime,mantendo-se dentro de um espaço de ações previamente autorizado. 
+
+A criminal investigation is not a simple or linear process. When a diligence arrives, certain measures must be taken regardless of the case; however, there are steps that vary and are essential for drawing up an investigation plan. This type of task can be simplified if carried out by LLM-based agents.
+
+However, the models on which the agents will be based need training to adjust to the context of the problem and manage to draw up investigation plans as desired.
+
+Thus, the problem addressed in this work is how to combine automated planning, persistent memory and the use of tools in an agent architecture capable of adjusting to the reality of a cybercrime investigation, while remaining within a previously authorised action space.
+
+% \section{Solução}
+\section{Solution}
+
+% % [mx] - Meter o tipo de arquitetura a ser usada 
+
+% A solução que se propõe é uma \textit{framework} baseado numa arquiteturas de agentes, num ambiente simulado, assente num ciclo de perceção–raciocínio–ação com um LLM como núcleo de raciocínio. O agente invoca, através de uma interface estruturada de \textit{tool calling}, ferramentas de um espaço de ações predefinido e autorizado (por exemplo, consultas a bases de dados internas). Além disso, o agente mantém um estado interno explícito e uma memória persistente das observações anteriores e usa planeamento automático para decompor o objetivo da investigação em passos executáveis.
+
+% O ambiente simulado gera fragmentos sintéticos de casos, injetados de forma incremental, o que permite estudar de forma controlada o comportamento do agente perante informação parcial e progressivamente revelada.
+
+The proposed solution is a framework based on agent architectures, in a simulated environment, grounded in a perception–reasoning–action cycle with an LLM as the reasoning core. The agent invokes, through a structured tool-calling interface, tools from a predefined and authorised action space (for example, queries to internal databases). In addition, the agent maintains an explicit internal state and a persistent memory of previous observations and uses automated planning to decompose the investigation goal into executable steps.
+
+The simulated environment generates synthetic case fragments, injected incrementally, which makes it possible to study in a controlled manner the agent's behaviour when faced with partial and progressively revealed information.
+
+% \section{Objetivos}
+\section{Objectives}
+
+% O objetivo deste trabalho é demonstrar, ao nível de protótipo e em ambiente totalmente simulado, que é possível combinar planeamento automático, memória com estado e a utilização restrita de ferramentas numa arquitetura de agentes capaz de apoiar a elaboração de planos de investigação de cibercrime, e que esses planos podem ser progressivamente melhorados com base no \textit{feedback} de inspetores.
+
+% Para o alcançar, começa-se por conceber a arquitetura do agente, que terá um núcleo de raciocínio baseado num LLM, um estado interno explícito, uma memória persistente das observações anteriores e um módulo de planeamento que decompõe o objetivo da investigação em passos executáveis. Em paralelo, define-se o espaço de ações disponíveis e implementam-se os mecanismos de restrição \textit{guardrails} que garantem que o agente só invoca, através de uma interface estruturada de \textit{tool calling}, as ferramentas permitidas, como as consultas a bases de dados internas.
+
+% O próximo ponto é a implementação do replaneamento dinâmico, de modo a que a chegada de nova evidência atualize o estado do agente e leve à reavaliação da estratégia em curso, seja ao repriorizar linhas de investigação, criar novos subobjetivos ou descartar caminhos que deixaram de ser relevantes. Para estudar este comportamento de forma controlada, desenvolve-se um ambiente simulado com um gerador de fragmentos sintéticos de casos, que são injetados de forma incremental e permitem observar a reação do agente perante informação parcial e progressivamente revelada.
+
+% Por fim, avalia-se o sistema com a colaboração de inspetores, habituados ao processo manual de elaboração de planos de investigação, que analisam os planos produzidos pelo agente e fornecem \textit{feedback} sobre a sua qualidade e adequação. Esse \textit{feedback} é depois usado para afinar o comportamento do agente através de aprendizagem por reforço, o que permite verificar em que medida a perícia humana melhora os planos gerados ao longo de sucessivas iterações.
+
+The objective of this work is to demonstrate, at prototype level and in a fully simulated environment, that it is possible to combine automated planning, stateful memory and restricted use of tools in an agent architecture capable of supporting the elaboration of cybercrime investigation plans, and that these plans can be progressively improved based on feedback from inspectors.
+
+To achieve this, one begins by designing the agent architecture, which will have an LLM-based reasoning core, an explicit internal state, a persistent memory of previous observations and a planning module that decomposes the investigation goal into executable steps. In parallel, the available action space is defined and the guardrail restriction mechanisms are implemented to ensure that the agent only invokes, through a structured tool-calling interface, the permitted tools, such as queries to internal databases.
+
+The next point is the implementation of dynamic replanning, so that the arrival of new evidence updates the agent's state and leads to a reassessment of the ongoing strategy, whether by reprioritising lines of investigation, creating new sub-goals or discarding paths that are no longer relevant. To study this behaviour in a controlled manner, a simulated environment is developed with a generator of synthetic case fragments, which are injected incrementally and make it possible to observe the agent's reaction to partial and progressively revealed information.
+
+Finally, the system is evaluated with the collaboration of inspectors accustomed to the manual process of drawing up investigation plans, who analyse the plans produced by the agent and provide feedback on their quality and suitability. This feedback is then used to tune the agent's behaviour through reinforcement learning, which makes it possible to verify the extent to which human expertise improves the generated plans over successive iterations.
