@@ -244,7 +244,7 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 
 ### Progreso
 
-![](https://geps.dev/progress/37.5)
+![](https://geps.dev/progress/46.9)
 
 | Tópico | Elaboração | Tradução | Revisão | Aprovação |
 |---|---|---|---|---|
@@ -261,9 +261,9 @@ Consulta `aux_cmd.txt` para comandos específicos de cada cenário.
 | Padrões de arquitetura | ✅ | ✅ | | |
 | Model Protocol Context | ✅ | ✅ | | |
 | Tabela Resumo dos Artigos | | | | |
-| Metodologias | | | | |
-| Avaliação | | | | |
-| Plano de Implementação | | | | |
+| Metodologias | ✅ | ✅ | | |
+| Avaliação | ✅ | ✅ | | |
+| Plano de Implementação | ✅ | ✅ | | |
 
 ### Como Compilar
 

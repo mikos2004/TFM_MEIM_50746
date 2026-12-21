@@ -1,0 +1,69 @@
+% Requires: \usepackage{pgfgantt}
+\providecolor{iselpurple}{HTML}{5C1436}
+\providecolor{barblue}{HTML}{9DBBDD}
+\providecolor{groupblue}{HTML}{3E6C9E}
+\providecolor{bargray}{HTML}{CFCFCF}
+\providecolor{linkred}{HTML}{C0392B}
+
+\begin{ganttchart}[
+    time slot format=isodate,
+    x unit=0.055cm,
+    y unit title=0.55cm,
+    y unit chart=0.46cm,
+    hgrid style/.style={draw=black!5, line width=.5pt},
+    hgrid,
+    today=2026-12-21,
+    today rule/.style={draw=black!64, dash pattern=on 3.5pt off 4.5pt, line width=1.2pt},
+    today label={\bfseries\scriptsize Today},
+    title/.style={draw=white, fill=iselpurple},
+    title label font=\sffamily\bfseries\scriptsize\color{white},
+    include title in canvas=false,
+    bar top shift=0.2,
+    bar height=0.55,
+    bar/.style={draw=none, fill=black!63},
+    bar incomplete/.style={draw=none, fill=barblue},
+    bar label font=\scriptsize\color{black!80},
+    progress label text={},
+    group/.style={draw=none, fill=black!80},
+    group incomplete/.style={draw=none, fill=groupblue},
+    group label font=\bfseries\scriptsize,
+    group peaks tip position=0,
+    group height=0.35,
+    milestone/.style={fill=linkred, draw=none},
+    milestone label font=\itshape\scriptsize\color{linkred}
+]{2026-09-01}{2027-09-30}
+\gantttitlecalendar{year, month=shortname} \\
+\ganttgroup[progress=100]{1: Exploratory spikes}{2026-09-07}{2026-09-30} \\
+\ganttbar[progress=100]{1.1 MCP with LangChain and LangGraph}{2026-09-07}{2026-09-23} \\
+\ganttbar[progress=100]{1.2 Consistency evaluation}{2026-09-24}{2026-09-30} \\
+\ganttgroup[progress=85]{2: Dissertation plan}{2026-10-01}{2027-01-10} \\
+\ganttbar[progress=100]{2.1 Literature research}{2026-10-01}{2026-11-30} \\
+\ganttbar[progress=100]{2.2 Related work and state of the art}{2026-11-22}{2026-12-16} \\
+\ganttbar[progress=20]{2.3 Report review}{2026-12-16}{2027-01-10} \\
+\ganttmilestone[]{M1: Plan delivered}{2027-01-10} \\
+\ganttgroup[progress=0]{3: Foundations}{2027-02-01}{2027-04-11} \\
+\ganttbar[progress=0]{3.1 Domain model and hexagonal core}{2027-02-01}{2027-02-28} \\
+\ganttbar[progress=0]{3.2 Persistence and blackboard}{2027-02-15}{2027-03-21} \\
+\ganttbar[progress=0]{3.3 Dataset v1 and case generator}{2027-02-01}{2027-03-31} \\
+\ganttbar[progress=0]{3.4 LLM adapter, MCP tools, guardrails}{2027-03-01}{2027-04-11} \\
+\ganttmilestone[]{M2: End-to-end skeleton}{2027-04-11} \\
+\ganttgroup[progress=0]{4: Agent}{2027-03-22}{2027-05-30} \\
+\ganttbar[progress=0]{4.1 Agent cycle, 5W and planning}{2027-03-22}{2027-05-02} \\
+\ganttbar[progress=0]{4.2 Internal and external RAG}{2027-04-12}{2027-05-09} \\
+\ganttbar[progress=0]{4.3 Dynamic replanning}{2027-04-26}{2027-05-23} \\
+\ganttbar[progress=0]{4.4 Inspector interface and versioning}{2027-05-03}{2027-05-30} \\
+\ganttmilestone[]{M3: Prototype v1 frozen}{2027-05-30} \\
+\ganttgroup[progress=0]{5: Evaluation}{2027-03-01}{2027-08-15} \\
+\ganttbar[progress=0]{5.1 Metrics, rubric, inspector booking}{2027-03-01}{2027-03-31} \\
+\ganttbar[progress=0]{5.2 Automated metrics and baseline}{2027-04-19}{2027-05-30} \\
+\ganttbar[progress=0]{5.3 Inspector round 1 (dataset v2)}{2027-05-31}{2027-06-20} \\
+\ganttbar[progress=0]{5.4 Feedback-driven refinement (v3)}{2027-06-21}{2027-07-11} \\
+\ganttbar[progress=0]{5.5 Inspector round 2}{2027-07-12}{2027-07-31} \\
+\ganttbar[progress=0]{5.6 Comparative analysis}{2027-08-01}{2027-08-15} \\
+\ganttgroup[progress=0]{6: Writing}{2027-03-01}{2027-09-30} \\
+\ganttbar[progress=0]{6.1 Implementation chapters}{2027-03-01}{2027-06-30} \\
+\ganttbar[progress=0]{6.2 Evaluation and results}{2027-07-01}{2027-08-22} \\
+\ganttbar[progress=0]{6.3 Conclusions, introduction, abstract}{2027-08-16}{2027-08-31} \\
+\ganttbar[progress=0]{6.4 Supervisor review and corrections}{2027-09-01}{2027-09-26} \\
+\ganttmilestone{M4: Thesis submission}{2027-09-30}
+\end{ganttchart}

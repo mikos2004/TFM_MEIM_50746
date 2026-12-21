@@ -1,0 +1,87 @@
+% 
+%  chapter3.tex
+%  ISELthesis
+%  
+%  Created by Matilde Pós-de-Mina Pato on 2012/10/09.
+%
+% \chapter{Metodologias de Implementação e Avaliação da Solução}
+\chapter{Methodologies for Implementation and Evaluation of the Solution}
+\label{cha:metodologia}
+
+% Este capítulo descreve a metodologia que será adotada para implementar e avaliar a solução proposta neste trabalho. O objetivo não é apenas demonstrar que o protótipo funciona, mas garantir que a sua conceção, implementação e avaliação são reproduzíveis, rastreáveis e adequadas ao contexto de uma investigação de cibercrime. Como o sistema funcionará num ambiente totalmente simulado e com dados anonimizados, a metodologia foca-se no controlo experimental, a supervisão humana e a possibilidade de comparar versões sucessivas do agente.
+
+% A abordagem que se apresenta neste capítulo divide-se em três grandes blocos: (i) metodologia de implementação da solução; (ii) metodologia de avaliação técnica e humana; e (iii) considerações de segurança, ética e validade.
+
+This chapter describes the methodology that will be adopted to implement and evaluate the solution proposed in this work. The aim is not only to demonstrate that the prototype works, but to ensure that its design, implementation and evaluation are reproducible, traceable and suitable to the context of a cybercrime investigation. Since the system will operate in a fully simulated environment and with anonymised data, the methodology focuses on experimental control, human supervision and the possibility of comparing successive versions of the agent.
+
+The approach presented in this chapter is divided into three main blocks: (i) methodology for implementing the solution; (ii) methodology for technical and human evaluation; and (iii) considerations of security, ethics and validity.
+
+
+% \section{Implementação}
+\section{Implementation}
+\label{sec:implementacao}
+
+% A solução é implementada segundo uma arquitetura hexagonal. O núcleo contém o modelo de domínio, o estado de conhecimento, o planeamento, o replaneamento, a memória, os mecanismos de salvaguarda e o ciclo perceção--raciocínio--ação. As dependências apontam para dentro: o núcleo não depende diretamente do modelo de linguagem, da base de dados, das ferramentas ou da interface, mas de portas com contratos estáveis. Os adaptadores concretizam essas portas para o modelo de linguagem, para as ferramentas invocadas através de MCP, para a persistência, para o armazenamento de ficheiros, para o RAG, para o ambiente simulado e para a interface do inspetor. Esta separação permite substituir componentes sem reescrever a lógica central e testar o núcleo com adaptadores simulados. A implementação começará por experimentar modelos de linguagem de grande dimensão como linha de base; o adaptador de modelo permitirá introduzir posteriormente modelos mais leves e medir o impacto na qualidade dos resultados.
+
+% O modelo de domínio representa conceitos como processo, diligência, entidade, evidência, documento, ferramenta, ação, plano, passo de plano, estado de conhecimento, resumo, relatório, inspetor, sessão e versão. As entidades são organizadas segundo cinco identificadores 5W: \textbf{O quê}, \textbf{Quem}, \textbf{Quando}, \textbf{Onde} e \textbf{Porquê}. 
+
+% O estado de conhecimento faz distinção do que já se sabe e do que ainda se precisa de saber. A diligência é a unidade de entrada do agente e pode gerar novas entidades, evidências, lacunas ou hipóteses, obrigando a um replaneamento. O agente gera o resumo da diligência e o plano de investigação, ambos editáveis pelo inspetor; as edições são persistidas, versionadas e usadas como \textit{feedback}.
+
+% O \textit{blackboard} é organizado em pastas e funciona como memória de trabalho partilhada entre os agente, módulos de planeamento, adaptadores e o inspetor. A estrutura segue o processo, por exemplo: \texttt{/processo/\{id\}/diligencias}, \texttt{/entidades}, \texttt{/evidencias}, \texttt{/planos}, \texttt{/resumos}, \texttt{/relatorios} e \texttt{/versoes}. Cada escrita é registada com autor, momento, origem e versão. A persistência combina uma base de dados relacional para os processos, entidades, diligências, planos, versões, edições e auditoria, armazenamento de objetos para ficheiros e uma base vetorial para o RAG. A base de dados guarda o estado atual e o histórico de edições e proveniência, permitindo reconstruir o percurso do agente e comparar versões.
+
+% O \textit{dataset} é construído a partir de processos anonimizados, sobre os quais já foi realizado reconhecimento de entidades mencionadas (NER), evitando assim que protótipo utilize dados reais de investigações em curso. O formato é JSONL e cada exemplo de \textit{input} contém, no mínimo, estado, objetivo e restrição. O estado representa o conhecimento disponível; o objetivo representa a finalidade da investigação ou da diligência; a restrição representa o espaço de ações autorizado, permissões, limites legais e procedimentais e condições de supervisão humana. O \textit{dataset} do projeto seguirá a seguinte estrutura:
+
+The solution is implemented according to a hexagonal architecture. The core contains the domain model, the knowledge state, planning, replanning, memory, safeguard mechanisms and the perception--reasoning--action cycle. Dependencies point inward: the core does not depend directly on the language model, the database, the tools or the interface, but on ports with stable contracts. Adapters concretise these ports for the language model, for tools invoked through MCP, for persistence, for file storage, for RAG, for the simulated environment and for the inspector interface. This separation makes it possible to replace components without rewriting the central logic and to test the core with simulated adapters. Implementation will begin by experimenting with large language models as a baseline; the model adapter will make it possible to introduce lighter models later and measure the impact on result quality.
+
+The domain model represents concepts such as process, diligence, entity, evidence, document, tool, action, plan, plan step, knowledge state, summary, report, inspector, session and version. Entities are organised according to five 5W identifiers: \textbf{What}, \textbf{Who}, \textbf{When}, \textbf{Where} and \textbf{Why}.
+
+The knowledge state distinguishes what is already known from what still needs to be known. The diligence is the agent's input unit and may generate new entities, evidence, gaps or hypotheses, requiring replanning. The agent generates the diligence summary and the investigation plan, both editable by the inspector; edits are persisted, versioned and used as feedback.
+
+The blackboard is organised into folders and functions as shared working memory between the agent, planning modules, adapters and the inspector. The structure follows the process, for example: \texttt{/processo/\{id\}/diligencias}, \texttt{/entidades}, \texttt{/evidencias}, \texttt{/planos}, \texttt{/resumos}, \texttt{/relatorios} and \texttt{/versoes}. Each write is recorded with author, time, origin and version. Persistence combines a relational database for processes, entities, diligences, plans, versions, edits and audit, object storage for files and a vector database for RAG. The database stores the current state and the history of edits and provenance, making it possible to reconstruct the agent's path and compare versions.
+
+The dataset is built from anonymised processes on which named entity recognition (NER) has already been performed, thus preventing the prototype from using real data from ongoing investigations. The format is JSONL and each input example contains, at minimum, state, goal and restriction. The state represents the available knowledge; the goal represents the purpose of the investigation or diligence; the restriction represents the authorised action space, permissions, legal and procedural limits and human supervision conditions. The project dataset will follow the following structure:
+
+\begin{verbatim}
+datasets/
+  dataset/
+    v1/
+      README.md
+      treino.jsonl
+      avaliacao.jsonl
+    v2/
+      README.md
+      treino.jsonl
+      avaliacao.jsonl
+    v3/
+      README.md
+      treino.jsonl
+      avaliacao.jsonl
+\end{verbatim}
+
+% Cada versão inclui um \texttt{README} com alterações, critérios de inclusão, estatísticas, limitações e instruções de reprodução. As versões permitem comparar o efeito de alterações no modelo de domínio, nos \textit{prompts}, no planeamento e nos critérios de avaliação.
+
+% O ciclo do agente segue perceção--raciocínio--ação. O agente recebe a diligência, atualiza o \textit{blackboard} e o estado de conhecimento, recupera memória relevante e conhecimento através de RAG interno e externo, identifica lacunas com os 5W, formula ou atualiza o plano e valida-o antes de invocar ferramentas. As ferramentas são invocadas através de \textit{tool calling} e MCP, dentro do espaço de ações autorizado. Após a execução, o agente observa os resultados, atualiza o estado e verifica se o objetivo foi atingido. Se surgirem novas evidências ou ocorrer algum erro é feito um replaneamento. O ciclo termina quando o objetivo é atingido, ao satisfazer uma condição de paragem ou quando é necessária supervisão humana. O RAG interno utiliza conhecimento da brigada e dos inspetores, incluindo modos de investigar, procedimentos internos e lições aprendidas. Por outro lado, o RAG externo utiliza legislação, documentos públicos e normas técnicas.
+
+Each version includes a \texttt{README} with changes, inclusion criteria, statistics, limitations and reproduction instructions. The versions make it possible to compare the effect of changes in the domain model, in prompts, in planning and in evaluation criteria.
+
+The agent cycle follows perception--reasoning--action. The agent receives the diligence, updates the blackboard and the knowledge state, retrieves relevant memory and knowledge through internal and external RAG, identifies gaps with the 5W, formulates or updates the plan and validates it before invoking tools. Tools are invoked through tool calling and MCP, within the authorised action space. After execution, the agent observes the results, updates the state and checks whether the goal has been achieved. If new evidence emerges or an error occurs, replanning is performed. The cycle ends when the goal is achieved, when a stopping condition is met or when human supervision is required. Internal RAG uses knowledge from the brigade and inspectors, including ways of investigating, internal procedures and lessons learned. External RAG uses legislation, public documents and technical standards.
+
+% \section{Avaliação}
+\section{Evaluation}
+\label{sec:avaliacao}
+
+% A avaliação procura verificar se a arquitetura combina o planeamento automático, a memória persistente, o uso restrito de ferramentas e salvaguardas num ciclo viável; se os planos são completos e executáveis; se o \textit{feedback} dos inspetores melhora  os planos gerados; qual é o custo computacional e operacional; e se o agente é robusto perante informação parcial e revelada incrementalmente.
+
+% As métricas automáticas incluem qualidade do plano (completude, executabilidade, cobertura dos 5W e identificação de lacunas), rastreabilidade (percentagem de ações com origem, justificação e ferramenta registada), salvaguardas (taxa de ações não autorizadas bloqueadas e falsos bloqueios), memória e replaneamento (consistência do estado, número de replaneamentos e incorporação de nova evidência), chamadas a ferramentas, custo estimado e robustez (sucesso com informação parcial e recuperação após falha de ferramenta). 
+
+% A avaliação humana é realizada com inspetores familiarizados com o processo manual de elaboração de planos de investigação. Os inspetores recebem casos simulados, analisam o resumo da diligência, o plano e o relatório, e registam edições. A rubrica inclui correção factual, pertinência jurídico-procedimental, exequibilidade, clareza, rastreabilidade, utilidade e risco percebido, classificados numa escala de Likert de 1 a 5, com comentários qualitativos. 
+
+% O \textit{feedback} dos inspetores será usado para refinar as \textit{prompts}, modos de investigar, critérios de planeamento e salvaguardas, e como sinal de recompensa para aprendizagem por reforço, combinando avaliações humanas, métricas automáticas e edições registadas. A recompensa inclui adequação do plano, rastreabilidade, respeito pelas restrições e eficiência. A comparação entre versões sucessivas verifica se o \textit{feedback} humano melhora os planos ao longo do tempo.
+
+The evaluation seeks to verify whether the architecture combines automated planning, persistent memory, restricted tool use and safeguards in a viable cycle; whether plans are complete and executable; whether inspector feedback improves the generated plans; what the computational and operational cost is; and whether the agent is robust to partial and incrementally revealed information.
+
+Automated metrics include plan quality (completeness, executability, 5W coverage and gap identification), traceability (percentage of actions with recorded origin, justification and tool), safeguards (rate of unauthorised actions blocked and false blocks), memory and replanning (state consistency, number of replannings and incorporation of new evidence), tool calls, estimated cost and robustness (success with partial information and recovery after tool failure).
+
+Human evaluation is carried out with inspectors familiar with the manual process of drawing up investigation plans. Inspectors receive simulated cases, analyse the diligence summary, the plan and the report, and record edits. The rubric includes factual correctness, legal-procedural pertinence, feasibility, clarity, traceability, usefulness and perceived risk, classified on a Likert scale from 1 to 5, with qualitative comments.
+
+Inspector feedback will be used to refine prompts, ways of investigating, planning criteria and safeguards, and as a reward signal for reinforcement learning, combining human assessments, automated metrics and recorded edits. The reward includes plan suitability, traceability, respect for restrictions and efficiency. Comparison between successive versions verifies whether human feedback improves plans over time.
